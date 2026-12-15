@@ -327,7 +327,7 @@ async function supplement7(){
 let a=models6().filter(b=>!b.err),f={},panels=[],h=0
 for(let [i,b] of a.entries())for(let j of b.r.length>2?[0,1]:[0]){
 let s=chart6(b,j);f[(i+1)+(j?'_sensitivity':'_forest')+'.svg']=s
-if(!j&&b.type==='α'){panels.push('<g transform="translate(0 '+h+')">'+s.replace('x="12" y="25">','x="12" y="25">'+(panels.length<26?String.fromCharCode(65+panels.length):panels.length+1)+' · ')+'</g>');h+=+s.match(/height="(\d+)"/)[1]}}
+if(!j&&b.type==='α'){panels.push('<g transform="translate(0 '+h+')">'+s.replace(/<text x="12" y="25"[^>]*>/,tag=>tag+(panels.length<26?String.fromCharCode(65+panels.length):panels.length+1)+' · ')+'</g>');h+=+s.match(/height="(\d+)"/)[1]}}
 if(panels.length>1)f['Alpha_panels.svg']='<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="'+h+'" viewBox="0 0 1040 '+h+'">'+panels.join('')+'</svg>'
 f['METALIS.xlsx']=new Uint8Array(await excel7(a).arrayBuffer());download('METALIS_Supplement.zip',pack6(f),'application/zip')}
 function tools7(){
