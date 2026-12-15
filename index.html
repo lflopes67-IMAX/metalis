@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#15324a;font:15px/1.5 system-ui}header{background:#102c43;color:white}header div,main{width:min(1140px,94%);margin:auto;padding:22px 0}header div,.line,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.logo{font-size:25px;letter-spacing:4px;font-weight:800}.logo:before{content:"◈ ";color:#51d8bc}.push{margin-left:auto}button,label.btn,select,input,textarea{font:inherit;border-radius:7px;border:1px solid #ccd9df;padding:8px 13px;background:white;color:inherit;max-width:100%}button,label.btn,select{cursor:pointer}button:hover,label.btn:hover{border-color:#07a88e}header button{background:transparent;color:white;border-color:#527083}button.hot,label.btn{background:#007762;color:white;border-color:#007762}h1{font-size:30px;margin:4px 0 10px}h2{font-size:19px;margin:0 0 10px}small,.muted{color:#536d7e}small{font-size:13px}nav{gap:4px;border-bottom:1px solid #cedde0;margin:20px 0}nav button{background:none;border:none;border-bottom:3px solid transparent;border-radius:0;padding:12px 15px}nav .on{border-color:#00836e;color:#006957;font-weight:bold}section,.card{border:1px solid #dce5e9;border-radius:12px;background:white;padding:21px;margin-bottom:14px;overflow:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.card b{display:block;font-size:29px;color:#006e60}.warn{background:#fff4dc;color:#784810;border-left:4px solid #d69429;padding:12px 16px;margin:12px 0}.tag{font-size:12px;letter-spacing:1px;color:#006f62;font-weight:700}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px 7px;border-bottom:1px solid #e6edef;text-align:left}th{color:#536d7e;background:#f6f9fa}td input{padding:6px;width:175px}input[type=number]{width:86px}input[type=checkbox]{width:20px;height:20px;accent-color:#007762}textarea{width:100%;min-height:90px}svg{min-width:650px;width:100%}footer{font-size:13px;color:#526779;margin:24px 0}#prog{color:#006957;font-weight:bold}summary{cursor:pointer}p{margin:8px 0 14px}@media print{header,nav,button,label.btn,footer{display:none}section{break-inside:avoid}body{background:white}}
 dialog{border:0;border-radius:16px;width:min(720px,92vw);padding:28px;color:#15324a;overflow-wrap:anywhere}dialog::backdrop{background:#12354a88}.quote{background:#f1f6f7;padding:16px}.state{font-weight:600;font-size:13px}td input{width:146px}</style>
-<header><div><span class=logo>METALIS</span><span>GPCET · 1.005.2027</span><button class=push onclick="fresh()">Novo estudo</button><button onclick="file('proj')">Abrir</button><button class=hot onclick="save()">Salvar estudo</button></div></header>
+<header><div><span class=logo>METALIS</span><span>GPCET · 1.006.2027</span><button class=push onclick="fresh()">Novo estudo</button><button onclick="file('proj')">Abrir</button><button class=hot onclick="save()">Salvar estudo</button></div></header>
 <dialog id="evidenceBox"></dialog><main><div id=title></div><div id=prog></div><nav id=nav></nav><div id=view></div><footer>METALIS · Meta-Analysis and Literature Intelligence System · Protótipo de pesquisa local<br>Salve seu estudo antes de fechar. O arquivo .metalis contém dados e trechos extraídos, sem os PDFs originais. · Leitura de PDF com Mozilla PDF.js (Apache 2.0).</footer></main>
 <input hidden type=file id=proj accept=".metalis,.json"><input hidden type=file id=zip accept=".zip"><input hidden type=file id=word accept=".docx">
 <script>const JSZip={async loadAsync(file){
@@ -24,7 +24,7 @@ return type==='string'?new TextDecoder().decode(bytes):bytes}}
 p+=46+u(p+28)+u(p+30)+u(p+32)}
 return {files,file:key=>files[key]}}}
 </script><script>
-const initialStudy={title:'Novo estudo',docs:[],rows:[],notes:''},$=id=>document.getElementById(id),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),sum=x=>x.reduce((a,b)=>a+b,0),fmt=x=>x.toFixed(3),tabs=['Visão geral','Documentos','Extração','Diagnóstico','Meta-análise','Manuscrito']
+const initialStudy={title:'Novo estudo',docs:[],rows:[],notes:''},$=id=>document.getElementById(id),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),sum=x=>x.reduce((a,b)=>a+b,0),fmt=x=>x.toFixed(3),tabs=['Visão geral','Documentos','Extração','Diagnóstico','Meta-análise','Manuscrito','Outros efeitos','Relatório']
 let d=structuredClone(initialStudy),page=0,busy=false,pdfjs,selectedDomain=''
 function download(name,str,type='text/plain'){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([str],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 function save(){download('Estudo.metalis',JSON.stringify(d),'application/json')}
@@ -57,20 +57,27 @@ if(!i)v=grid([['Documentos',d.docs.length],['Coeficientes selecionados',rows.len
 '<section><h2>Identificação do estudo</h2><input style="width:100%" value="'+esc(d.title)+'" onchange="d.title=this.value;go(0)"><p>Questão de pesquisa e critérios de inclusão</p><textarea onchange="d.notes=this.value">'+esc(d.notes)+'</textarea></section>'
 if(i===1)v='<section><div class=line><h2>Fontes e evidências</h2><button class=push onclick="file(\'zip\')">Importar ZIP</button></div><p>Edite a citação como deseja vê-la no gráfico. Confira os metadados sugeridos no PDF. Sem citação, o sistema usa o nome do arquivo. Clique no arquivo para ler os trechos. Resultados de busca também podem incluir referências. PDFs digitalizados exigem revisão manual.</p>'+table(['ID','Documento e trechos','Situação'],d.docs.map((x,j)=>[esc(x.id),fields(x,j)+'<details><summary>'+esc(x.originalName||x.name)+'</summary>'+x.hits.map(a=>'<p>'+esc(a)+'</p>').join('')+'</details>',esc(x.status)]))+'</section>'
 if(i===2)v=matrix()
-if(i===3)v='<section><h2>Viabilidade por domínio</h2>'+(!g.size?'<p>Confira os artigos e selecione dados na aba Extração.</p>':table(['Domínio','Fontes','Síntese de α','Meta-regressão'],[...g].map(([k,r])=>[esc(k),r.length,issue(r)||'Calculável após validação',issue(r)?'Pendente':r.length<10?'Desaconselhada · menos de 10 fontes':'Avaliar moderadores e distribuição manualmente'])))+'<div class=warn>O número de fontes não comprova independência. Confirme o construto, o tipo de coeficiente e a elegibilidade antes de interpretar os resultados. A meta-regressão não é executada nesta versão.</div><button class=hot onclick="go(4)">Ver modelos de confiabilidade</button></section><section><h2>Outros caminhos para a síntese</h2>'+table(['Dados a verificar','Método candidato · apenas orientação'],[['Correlação e tamanho amostral','Síntese de correlações com transformação de Fisher'],['Médias, desvios e tamanhos por grupo','Diferença de médias ou g de Hedges'],['Eventos e totais por grupo','Razão de riscos ou de chances'],['Desfechos incompatíveis','Mapeamento e síntese narrativa']])+'</section>'
+if(i===3)v='<section><h2>Viabilidade por domínio</h2>'+(!g.size?'<p>Confira os artigos e selecione dados na aba Extração.</p>':table(['Domínio','Fontes','Síntese de α','Meta-regressão'],[...g].map(([k,r])=>[esc(k),r.length,issue(r)||'Calculável após validação',issue(r)?'Pendente':r.length<10?'Desaconselhada · menos de 10 fontes':'Avaliar moderadores e distribuição manualmente'])))+'<div class=warn>O número de fontes não comprova independência. Confirme o construto, o tipo de coeficiente e a elegibilidade antes de interpretar os resultados. Meta-regressão exploratória disponível em Relatório para k ≥ 10.</div><button class=hot onclick="go(4)">Ver modelos de confiabilidade</button></section><section><h2>Outros caminhos para a síntese</h2>'+table(['Dados a verificar','Método candidato · apenas orientação'],[['Correlação e tamanho amostral','Síntese de correlações com transformação de Fisher'],['Médias, desvios e tamanhos por grupo','Diferença de médias ou g de Hedges'],['Eventos e totais por grupo','Razão de riscos ou de chances'],['Desfechos incompatíveis','Mapeamento e síntese narrativa']])+'</section>'
 if(i===4)v=results(ok)
 if(i===3&&!d.demo&&d.docs.length)v='<section><h2>Indícios nos documentos</h2><p>Contagem de fontes com trechos localizados, inclusive citações. Confira elegibilidade e disponibilidade de dados.</p>'+table(['Tema','PDFs sinalizados','IDs para conferência'],Object.keys(patterns).map(key=>{let ids=d.docs.filter(x=>x.hits.some(h=>String(h).startsWith(key+' ·'))).map(x=>x.id);return [key,ids.length,esc(ids.join(', '))]}))+'</section>'+v
 if(i===5)v='<section><h2>Leitura do manuscrito</h2><button onclick="file(\'word\')">Carregar DOCX</button><p>Leitura de parágrafos e tabelas. Os termos abaixo são pistas para conferência.</p>'+(d.word?grid([['Palavras aproximadas',d.word.split(/\s+/).length],['Ocorrências de α ou alfa',(d.word.match(/cronbach|alpha|alfa|α/gi)||[]).length]])+table(['Tema','Primeiro trecho encontrado'],Object.entries(patterns).map(([k,p])=>{let m=d.word.search(p);return [k,m<0?'Revisar manualmente':esc(d.word.slice(Math.max(0,m-55),m+145))]})):'')+'</section>'
+if(i===5)v=(d.wordName?'<p>DOCX · '+esc(d.wordName)+'</p>':'')+v+audit6()
+if(i===6)v=more6()
+if(i===7)v=report6()
+if(i===3)v=diag6()+v
+if(i===4)v='<button onclick="go(7)">Todos os modelos, gráficos e Word →</button>'+v
 $('view').innerHTML=v;if(i===2)paint()}
 const patterns={'Confiabilidade':/cronbach|alpha|alfa|α/i,'Correlação':/correlat|correlaç/i,'Comparação de grupos':/standard deviation|desvio.padrão|hedges/i,'Efeitos binários':/odds ratio|risk ratio/i,'Elegibilidade':/eligib|elegib/i,'Heterogeneidade':/heterogen|I²/i}
 function crit(df){function integral(t){let s=Math.sin(t),c=Math.cos(t),v=df%2?t:s;for(let j=df%2?2:3;j<=df-1;j+=2)v=(s*c**(j-1)+(j-1)*v)/j;return v}
 let lo=0,hi=Math.PI/2,target=.95*integral(hi);for(let i=0;i<55;i++){let x=(lo+hi)/2;if(integral(x)<target)lo=x;else hi=x}return Math.sqrt(df)*Math.tan(hi)}
-function fit(r){
+function fit(r,type='α'){
 let y=r.map(a=>-Math.log1p(-a[4])),v=r.map(a=>2*a[3]/((a[3]-1)*(a[2]-2))),df=y.length-1
+if(type!=='α'){y=r.map(a=>a[7][0]);v=r.map(a=>a[7][1])}
 function calc(t){let w=v.map(z=>1/(z+t)),W=sum(w),mu=sum(y.map((x,i)=>x*w[i]))/W,q=sum(y.map((x,i)=>w[i]*(x-mu)**2));return {mu,W,q,f:Math.log(W)-sum(w.map(Math.log))+q}}
 let a=0,b=1;while(calc(b).f<calc(b/2).f)b*=2
 for(let i=0;i<110;i++){let l=(2*a+b)/3,h=(2*b+a)/3;if(calc(l).f<calc(h).f)b=h;else a=l}
 let t=calc(0).f<=calc(b).f?0:b,{mu,W,q}=calc(t),Q=calc(0).q,h=crit(df)*Math.sqrt(Math.max(1,q/df)/W),back=x=>-Math.expm1(-x)
+if(type!=='α')back=type==='Pearson'?Math.tanh:['RR','OR'].includes(type)?Math.exp:x=>x
 return {a:back(mu),l:back(mu-h),u:back(mu+h),Q,t,I:Q?Math.max(0,100*(1-df/Q)):0,y,v,back}}
 function changeForestDomain(value){
  selectedDomain=value
@@ -87,7 +94,8 @@ if(!ok.length)return '<section>Sem modelos calculáveis. Confira a aba Extraçã
 let k=ok.find(x=>x[0]===selectedDomain)||ok[0],r=k[1],m=fit(r),names=r.map(x=>label(source(x[0]))),data=r.map((x,i)=>[names[i],+x[4],m.back(m.y[i]-1.96*Math.sqrt(m.v[i])),m.back(m.y[i]+1.96*Math.sqrt(m.v[i]))]);data.push(['Síntese',m.a,m.l,m.u])
 let min=Math.min(0,...data.map(x=>x[2])),X=x=>260+315*(x-min)/(1-min),lines=data.map(([n])=>String(n).match(/.{1,23}(?:\s|$)|.{1,23}/gu)||['']),offset=0,ys=lines.map(a=>{let h=42+19*(a.length-1);offset+=h;return offset-h/2+31}),h=offset+75
 let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 '+h+'" font-family="Arial" font-size="15" fill="#15324a"><rect width="100%" height="100%" fill="white"/><text x="10" y="20">'+esc(k[0])+'</text><text x="600" y="20">α [95% CI]</text>'+data.map(([name,z,l,u],i)=>{let y=ys[i];return lines[i].map((part,j)=>'<text x="10" y="'+(y+5+19*(j-(lines[i].length-1)/2))+'">'+esc(part)+'</text>').join('')+'<line x1="'+X(l)+'" x2="'+X(u)+'" y1="'+y+'" y2="'+y+'" stroke="#15324a" stroke-width="2"/><circle cx="'+X(z)+'" cy="'+y+'" r="'+(i===r.length?8:5)+'" fill="#007762"/><text x="600" y="'+(y+5)+'">'+fmt(z)+' ['+fmt(l)+', '+fmt(u)+']</text>'}).join('')+[0,.25,.5,.75,1].map(z=>'<text x="'+(260+315*z)+'" y="'+(h-12)+'" text-anchor="middle">'+(min+(1-min)*z).toFixed(2)+'</text>').join('')+'</svg>'
-return '<section><h2>Síntese exploratória de confiabilidade</h2><p>Efeitos aleatórios · REML · Hartung–Knapp modificado · IC 95%</p>'+table(['Domínio','k','α','IC 95%','Q','I²','τ²'],ok.map(([a,b])=>{let f=fit(b);return [esc(a),b.length,fmt(f.a),fmt(f.l)+' a '+fmt(f.u),fmt(f.Q),f.I.toFixed(1)+'%',fmt(f.t)]}))+'<p class=line><label for="forestDomain">Domínio do gráfico</label><select id="forestDomain" onchange="changeForestDomain(this.value)">'+ok.map(([a])=>'<option value="'+esc(a)+'" '+(a===k[0]?'selected':'')+'>'+esc(a)+'</option>').join('')+'</select><button onclick="saveForest()">Baixar SVG</button><button onclick="print()">Imprimir / PDF</button></p>'+svg+'<small>Intervalos individuais por aproximação normal. Os marcadores não representam pesos. τ² na escala −ln(1−α). Com poucas fontes, há grande incerteza.</small></section>'+(r.length>2?'<section><h2>Influência de cada fonte · '+esc(k[0])+'</h2>'+table(['Fonte retirada','α recalculado','Variação'],r.map((x,i)=>{let a=fit(r.filter((_,j)=>j!==i)).a;return [esc(names[i]),fmt(a),fmt(a-m.a)]}))+'</section>':'')}
+svg=chart6({type:'α',key:k[0],r})
+return '<section><h2>Síntese exploratória de confiabilidade</h2><p>Efeitos aleatórios · REML · Hartung–Knapp modificado · IC 95%</p>'+table(['Domínio','k','α','IC 95%','Q','I²','τ²'],ok.map(([a,b])=>{let f=fit(b);return [esc(a),b.length,fmt(f.a),fmt(f.l)+' a '+fmt(f.u),fmt(f.Q),f.I.toFixed(1)+'%',fmt(f.t)]}))+'<p class=line><label for="forestDomain">Domínio do gráfico</label><select id="forestDomain" onchange="changeForestDomain(this.value)">'+ok.map(([a])=>'<option value="'+esc(a)+'" '+(a===k[0]?'selected':'')+'>'+esc(a)+'</option>').join('')+'</select><button onclick="saveForest()">Baixar SVG</button><button onclick="print()">Imprimir / PDF</button></p>'+svg+'<small>Intervalos individuais por aproximação normal. Áreas dos quadrados proporcionais aos pesos. τ² na escala −ln(1−α). Com poucas fontes, há grande incerteza.</small></section>'+(r.length>2?'<section><h2>Influência de cada fonte · '+esc(k[0])+'</h2>'+table(['Fonte retirada','α recalculado','Variação'],r.map((x,i)=>{let a=fit(r.filter((_,j)=>j!==i)).a;return [esc(names[i]),fmt(a),fmt(a-m.a)]}))+'</section>':'')}
 function csv(){download('Extracao.csv','\ufeff'+[['ID','Dominio','n','m','Alpha','Local','Selecionado','Fonte','Arquivo','Título','DOI','Evidência','Motivo de exclusão'],...d.rows.map(r=>[...r.slice(0,7),label(source(r[0])),source(r[0]).originalName||source(r[0]).name||'',source(r[0]).title||'',source(r[0]).doi||'',r[7]||'',r[8]||''])].map(r=>r.map(x=>'"'+String(x).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(';')).join('\n'),'text/csv')}
 function lib(b){return URL.createObjectURL(new Blob([Uint8Array.from(atob(b),x=>x.charCodeAt(0))],{type:'text/javascript'}))}
 function detect(x,pages){
@@ -192,7 +200,114 @@ if(id!=='word'&&!confirm('Substituir o estudo aberto? Salve antes, se necessári
 busy=true;try{
 if(id==='proj'){let x=JSON.parse(await f.text());if(!Array.isArray(x.rows)||!Array.isArray(x.docs))throw Error('Projeto inválido');d=x;go(0)}
 else{let z=await JSZip.loadAsync(f);if(id==='zip'){let docs=await scan(z);let rows=docs.flatMap(x=>x.pending||[]);docs.forEach(x=>delete x.pending);d={title:f.name,docs,rows,notes:d.notes||'',word:d.word||''};go(2)}
-else{let xml=new DOMParser().parseFromString(await z.file('word/document.xml').async('string'),'application/xml');d.word=Array.from(xml.getElementsByTagNameNS('*','p')).map(p=>p.textContent).join(' ');go(5)}}}
+else{let xml=new DOMParser().parseFromString(await z.file('word/document.xml').async('string'),'application/xml');d.wordName=f.name;d.word=Array.from(xml.getElementsByTagNameNS('*','p')).map(p=>p.textContent).join(' ');go(5)}}}
 catch(err){alert(err.message)}finally{busy=false;$('prog').textContent=''}}
+const methods6={Pearson:'r, n',MD:'m1, sd1, n1, m0, sd0, n0',Hedges:'m1, sd1, n1, m0, sd0, n0',RR:'e1, n1, e0, n0',OR:'e1, n1, e0, n0'}
+function effect6(type,raw){
+let a=raw.split(';').map(s=>s.trim()?Number(s.replace(',','.')):NaN),N=x=>Number.isSafeInteger(x)&&x>1
+if(a.some(x=>!Number.isFinite(x))||a.length!==methods6[type].split(',').length)return
+let [x,s,n,y,t,m]=a
+if(type==='Pearson')return Math.abs(x)<1&&N(s)&&s>3?[Math.atanh(x),1/(s-3)]:null
+if(type==='MD'||type==='Hedges'){
+if(!(N(n)&&N(m)&&s>0&&t>0))return
+if(type==='MD')return [x-y,s*s/n+t*t/m]
+let df=n+m-2,g=(1-3/(4*df-1))*(x-y)/Math.sqrt(((n-1)*s*s+(m-1)*t*t)/df)
+return [g,1/n+1/m+g*g/(2*(n+m))]}
+if(!(N(s)&&N(y)&&Number.isInteger(x)&&Number.isInteger(n)&&x>0&&x<s&&n>0&&n<y))return
+return type==='RR'?[Math.log((x/s)/(n/y)),1/x-1/s+1/n-1/y]:[Math.log(x*(y-n)/((s-x)*n)),1/x+1/(s-x)+1/n+1/(y-n)]}
+function more6(){
+let a=d.extra6??=[]
+return '<section><h2>Dados para outras sínteses</h2><p>Uma linha por amostra independente. Use o mesmo nome de desfecho, par de variáveis, tempo e direção para reunir estudos comparáveis. Informe o ID de Documentos e a página. Separe os valores com ponto e vírgula.</p><p>Pearson simples (r entre −1 e 1, n ≥ 4). MD para a mesma unidade ou Hedges para escalas diferentes do mesmo construto. Grupos independentes 1 e 0, m = média, sd = desvio padrão, e = eventos, n = total. RR e OR exigem todas as células positivas. Dados pareados, agrupados ou ajustados requerem análise própria.</p>'+table(['Usar','ID','Método','Desfecho / par','Valores na ordem indicada','Página',''],a.map((r,i)=>{
+let input=(j,w)=>'<input style="width:'+w+'px" value="'+esc(r[j])+'" onchange="edit6('+i+','+j+',this.value)">'
+return ['<input type=checkbox '+(r[5]?'checked':'')+' onchange="edit6('+i+',5,this.checked)">',input(0,52),'<select onchange="edit6('+i+',1,this.value)">'+Object.keys(methods6).map(t=>'<option '+(t===r[1]?'selected':'')+'>'+t+'</option>').join('')+'</select>',input(2,150),input(3,230)+'<br><small>'+esc(methods6[r[1]])+'</small>',input(4,90),'<button onclick="d.extra6.splice('+i+',1);go(6)">×</button>']}))+'<button onclick="add6()">+ Amostra</button> <button onclick="go(3)">Diagnóstico →</button></section>'+diag6()}
+function add6(){d.extra6.push(['','Pearson','','','',false]);go(6)}
+function edit6(i,j,v){let r=d.extra6[i];r[j]=v;if(j!==5){r[5]=false;if(j===1)r[3]='';$('view').querySelectorAll('input[type=checkbox]')[i].checked=false}if(j===1||j===5)go(6)}
+function models6(){
+let list=[...groups()].map(([key,r])=>({key,type:'α',r,err:issue(r)})),map=new Map
+for(let [id,type,key,raw,loc,use] of d.extra6||[]){
+if(!use||!Object.hasOwn(methods6,type))continue
+let name=type+' · '+key.trim()
+if(!map.has(name))map.set(name,{key:name,type,r:[],err:''})
+let b=map.get(name),e=effect6(type,raw)
+if(!key.trim()||!loc.trim()||!d.docs.some(x=>String(x.id)===String(id))||!e||!e.every(Number.isFinite)||!(e[1]>0))b.err='Revise ID, desfecho, página e valores.'
+if(b.r.some(x=>x[0]==id))b.err='Fonte repetida no mesmo modelo.'
+b.r.push([d.docs.find(x=>x.id==id)?.id,key,raw,0,0,loc,true,e])}
+for(let b of map.values()){if(!b.err&&b.r.length<2)b.err='Falta outra amostra independente.';list.push(b)}
+return list}
+function diag6(){let a=models6()
+return '<section><h2>Decisão por desfecho</h2><p>Somente linhas marcadas. Confirme independência, população, escalas, período e direção. Menções no PDF não demonstram que o efeito seja estimável.</p>'+(a.length?table(['Modelo','k','Verificação','Moderador'],a.map(b=>[esc(b.key),b.r.length,b.err||'Dados suficientes para calcular · conferir comparabilidade',b.err?'Pendente':b.r.length<10?'Poucas fontes':'Avaliar variação e justificativa'])):'Sem linhas selecionadas. Se os estudos forem incompatíveis, mantenha a síntese narrativa.')+'<p><button onclick="go(6)">Inserir outros efeitos</button> <button onclick="go(7)">Relatório e gráficos</button></p></section>'}
+function model6(b,r=b.r){return fit(r,b.type)}
+function reg6(b,x){
+let r=b.r,k=r.length,df=k-2
+if(k<10||x.length!==k||!x.every(Number.isFinite)||new Set(x).size<2)return
+let {y,v}=model6(b)
+function calc(t){let w=v.map(a=>1/(a+t)),W=sum(w),avg=a=>sum(a.map((z,i)=>z*w[i]))/W,X=avg(x),Y=avg(y),S=sum(x.map((z,i)=>w[i]*(z-X)**2)),s=sum(y.map((z,i)=>w[i]*(z-Y)*(x[i]-X)))/S,q=sum(y.map((z,i)=>w[i]*(z-Y-s*(x[i]-X))**2));return {s,q,S,f:q+Math.log(W*S)-sum(w.map(Math.log))}}
+let a=0,h=1;while(calc(h).f<calc(h/2).f)h*=2
+for(let i=0;i<90;i++){let l=(2*a+h)/3,u=(a+2*h)/3;if(calc(l).f<calc(u).f)h=u;else a=l}
+let t=calc(0).f<=calc(h).f?0:h,{s,q,S}=calc(t),u=crit(df)*Math.sqrt(Math.max(1,q/df)/S)
+if([s,u,t].every(Number.isFinite))return [s,s-u,s+u,t]}
+function run6(i){let b=models6()[i],x=b.r.map((r,j)=>{let s=$('mod'+j).value.trim();return s?Number(s.replace(',','.')):NaN}),a=reg6(b,x)
+$('regout').textContent=a?'β = '+fmt(a[0])+' [95% CI '+fmt(a[1])+', '+fmt(a[2])+'] · τ² = '+fmt(a[3]):'Informe valores numéricos com variação.'}
+function audit6(){
+let s=(d.word||'').normalize('NFKC').replace(/(\d),(?=\d)/g,'$1.'),a=models6().filter(b=>!b.err)
+if(!s||!a.length)return ''
+return '<section><h2>Conferência numérica do manuscrito</h2><p>Busca por número na precisão mostrada. Confira o domínio e a estatística no trecho. Um número pode pertencer a outro resultado. Arredondamentos, intervalos resumidos e figuras podem impedir a localização.</p>'+table(['Modelo','Medida','Calculado','Primeira ocorrência no texto'],a.flatMap(b=>{let f=model6(b);return [['Estimativa',fmt(f.a)],['IC inferior',fmt(f.l)],['IC superior',fmt(f.u)],['Q',fmt(f.Q)],['I²',f.I.toFixed(1)],['τ²',fmt(f.t)]].map(([k,z])=>{
+let p=new RegExp('(?<![0-9.−-])'+z.replace('.','[.]')+'(?![0-9])').exec(s)
+return [esc(b.key),k,z+(k==='I²'?'%':''),p?'<details><summary>Localizado · conferir</summary>'+esc(s.slice(Math.max(0,p.index-65),p.index+70))+'</details>':'Não localizado · revisar']})}))+'</section>'}
+let lang6=0
+const L=(...a)=>a[lang6]
+function chart6(b,loo=false){
+let f=model6(b),w=f.v.map(v=>1/(v+f.t)),a=b.r.map((r,i)=>{
+let name=label(source(r[0]))||String(r[0])
+if(loo){let z=model6(b,b.r.filter((_,j)=>j!==i));return [name,z.a,z.l,z.u,0]}
+let u=1.96*Math.sqrt(f.v[i]);return [name,f.back(f.y[i]),f.back(f.y[i]-u),f.back(f.y[i]+u),w[i]/sum(w)]})
+a.push([L('Síntese','Pooled','Síntesis'),f.a,f.l,f.u,0])
+let log=['RR','OR'].includes(b.type),T=log?Math.log:x=>x,lo=Math.min(...a.map(x=>T(x[2])),0),hi=Math.max(...a.map(x=>T(x[3])),0.001),X=x=>280+365*(T(x)-lo)/(hi-lo),h=117+40*a.length
+let txt=(x,y,t,n=28)=>'<text x="'+x+'" y="'+y+'" '+(String(t).length>n?'textLength="'+n*9+'" lengthAdjust="spacingAndGlyphs"':'')+'>'+esc(t)+'</text>'
+let s='<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="'+h+'" viewBox="0 0 1040 '+h+'" font-family="Arial,sans-serif" font-size="16" fill="#17334a"><rect width="100%" height="100%" fill="white"/>'+txt(12,25,b.key,100)+txt(12,54,loo?L('Fonte omitida','Omitted study','Fuente omitida'):L('Fonte','Study','Fuente'))+txt(668,54,b.type+' [95% CI]')+txt(939,54,loo?'':L('Peso','Weight','Peso'))+'<path stroke="#697f89" stroke-dasharray="5 4" d="M'+X(f.a)+' 64 V'+(h-20)+'"/>'
+a.forEach(([name,z,l,u,p],i)=>{let y=85+40*i,x=X(z),q=loo?9:21*Math.sqrt(p/Math.max(...w.map(v=>v/sum(w))))
+s+=txt(12,y+5,name)+txt(668,y+5,fmt(z)+' ['+fmt(l)+', '+fmt(u)+']',27)+(p?txt(939,y+5,(100*p).toFixed(1)+'%'):'')+(i===a.length-1?'<polygon fill="#17334a" points="'+X(l)+','+y+' '+x+','+(y-10)+' '+X(u)+','+y+' '+x+','+(y+10)+'"/>':'<path stroke="#17334a" stroke-width="2" d="M'+X(l)+' '+y+' H'+X(u)+'"/><rect fill="#007665" x="'+(x-q/2)+'" y="'+(y-q/2)+'" width="'+q+'" height="'+q+'"/>')})
+s+='<path stroke="#82949d" d="M280 '+(h-33)+' H645"/>'
+for(let j=0;j<5;j++){let v=lo+(hi-lo)*j/4;s+='<text x="'+(280+365*j/4)+'" y="'+(h-10)+'" text-anchor="middle" font-size="13">'+Number((log?Math.exp(v):v).toPrecision(3))+'</text>'}
+return s+'</svg>'}
+function narrative6(b){
+let f=model6(b),z=b.key+' (k = '+b.r.length+')     '+fmt(f.a)+' [95% CI '+fmt(f.l)+', '+fmt(f.u)+']. Q = '+fmt(f.Q)+', I² = '+f.I.toFixed(1)+'%, τ² = '+fmt(f.t)+'.'
+let a=b.r.length>2?b.r.map((r,i)=>model6(b,b.r.filter((_,j)=>j!==i)).a):[]
+return z+' '+(a.length?L('Faixa ao omitir uma fonte por vez','Leave-one-out range','Rango al omitir una fuente')+' '+fmt(Math.min(...a))+' – '+fmt(Math.max(...a))+'. ':'')+(f.I>=75?L('A heterogeneidade elevada exige cautela.','High heterogeneity warrants caution.','La heterogeneidad elevada exige cautela. '):'')+(b.r.length<10?L(' Poucas fontes limitam a precisão da heterogeneidade.',' Few sources limit the precision of heterogeneity estimates.',' Pocas fuentes limitan la precisión de la heterogeneidad.'):'')}
+function svg6(i,j){download('METALIS_'+(i+1)+(j?'_sensitivity':'_forest')+'.svg',chart6(models6()[i],j),'image/svg+xml')}
+function report6(){
+let a=models6()
+return '<section><h2>Relatório de síntese</h2><div class=line><select onchange="lang6=+this.value;go(7)">'+['Português','English','Español'].map((t,i)=>'<option value="'+i+'" '+(lang6===i?'selected':'')+'>'+t+'</option>').join('')+'</select>'+(a.some(b=>!b.err)?'<button class=hot onclick="word6().catch(e=>alert(e.message))">Baixar Word</button>':'Selecione os dados na Extração ou em Outros efeitos.')+'</div><p>O Word reúne os modelos calculáveis. Revise as fontes antes de usar. A meta-regressão exploratória é temporária e fica apenas na tela.</p></section>'+a.map((b,i)=>'<section><h2>'+esc(b.key)+'</h2>'+(b.err?b.err:'<p>'+esc(narrative6(b))+'</p>'+[0,...(b.r.length>2?[1]:[])].map(j=>'<button onclick="svg6('+i+','+j+')">SVG · '+(j?'Sensibilidade':'Forest plot')+'</button><div style="overflow:auto">'+chart6(b,j)+'</div>').join('')+(b.r.length>=10?'<details><summary>Meta-regressão · um moderador contínuo</summary><p>Defina previamente a variável e unidade. Confirme independência e dispersão. REML e HK modificado, k − 2 graus de liberdade. Inclinação na escala do modelo (−ln(1−α), z de Fisher, log RR/OR ou diferença). Associação entre estudos, sem inferência causal.</p>'+b.r.map((r,j)=>'<p>'+esc(label(source(r[0])))+' <input id="mod'+j+'"></p>').join('')+'<button onclick="run6('+i+')">Calcular</button><p id=regout></p></details>':''))+'</section>').join('')}
+function pack6(files){
+let bytes=[],central=[],pos=0,enc=new TextEncoder(),u=n=>[n&255,n>>>8&255],l=n=>[...u(n),...u(n>>>16)]
+for(let [path,data] of Object.entries(files)){
+let name=enc.encode(path),v=typeof data==='string'?enc.encode(data):data,c=-1
+for(let x of v){c^=x;for(let j=0;j<8;j++)c=c>>>1^((c&1)?0xedb88320:0)}
+let m=[...u(20),0,0,0,0,0,0,33,0,...l(~c),...l(v.length),...l(v.length),...u(name.length),0,0]
+let head=new Uint8Array([80,75,3,4,...m,...name]);bytes.push(head,v);central.push(new Uint8Array([80,75,1,2,20,0,...m,...Array(10).fill(0),...l(pos),...name]));pos+=head.length+v.length}
+let n=u(central.length)
+return new Blob([...bytes,...central,new Uint8Array([80,75,5,6,0,0,0,0,...n,...n,...l(sum(central.map(x=>x.length))),...l(pos),0,0])])}
+async function png6(svg){
+let img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await img.decode()
+let c=document.createElement('canvas');c.width=img.width*2;c.height=img.height*2;c.getContext('2d').drawImage(img,0,0,c.width,c.height)
+return new Uint8Array(await (await new Promise(ok=>c.toBlob(ok))).arrayBuffer())}
+async function word6(){
+let ns='http://schemas.openxmlformats.org/',o=ns+'officeDocument/2006/relationships',rel=ns+'package/2006/relationships',dr=ns+'drawingml/2006/',files={},links='',i=0
+let p=(t,b=false)=>'<w:p><w:r>'+(b?'<w:rPr><w:b/><w:color w:val="006B60"/><w:sz w:val="28"/></w:rPr>':'')+'<w:t>'+esc(t)+'</w:t></w:r></w:p>'
+let body=p('METALIS   /   1.006.2027',true)+p(d.title)+p(L('Método','Methods','Método'),true)+p(L('Efeitos aleatórios com REML e intervalos de 95% por Hartung–Knapp modificado. Confirme independência e comparabilidade.','Random effects with REML and modified Hartung–Knapp 95% intervals. Verify independence and comparability.','Efectos aleatorios con REML e intervalos del 95% de Hartung–Knapp modificado. Verifique independencia y comparabilidad.'))+p('wᵢ = 1/(vᵢ + τ²)     μ = Σwᵢyᵢ / Σwᵢ     df = k − 1')+p(L('Quadrados proporcionais ao peso, losango para a síntese. IC individuais normais.','Square areas reflect weights. Diamonds indicate pooled estimates. Individual intervals use a normal approximation.','Áreas proporcionales al peso, rombo para la síntesis. Intervalos individuales normales.'))
+for(let b of models6().filter(b=>!b.err)){
+body+=p(b.key,true)+p({'α':'y = −ln(1−α), v = 2m/[(m−1)(n−2)] · n, m, α',Pearson:'z = atanh(r), v = 1/(n−3)',MD:'MD = m1 − m0',Hedges:'g ≈ [1−3/(4df−1)] (m1−m0)/SD pooled, df = n1+n0−2',RR:'ln(RR) = ln[(e1/n1)/(e0/n0)]',OR:'ln(OR) = ln[e1(n0−e0)/(e0(n1−e1))]'}[b.type])+p(narrative6(b))
+body+='<w:tbl><w:tblGrid><w:gridCol w:w="3500"/><w:gridCol w:w="3500"/><w:gridCol w:w="2000"/></w:tblGrid>'+[[L('Fonte','Study','Fuente'),methods6[b.type]||'n, m, α',L('Local','Location','Ubicación')],...b.r.map(r=>[label(source(r[0])),b.type==='α'?r.slice(2,5).join('; '):r[2],r[5]])].map(row=>'<w:tr>'+row.map(t=>'<w:tc>'+p(t)+'</w:tc>').join('')+'</w:tr>').join('')+'</w:tbl>'
+for(let j of b.r.length>2?[0,1]:[0]){
+let svg=chart6(b,j),h=+svg.match(/height="(\d+)"/)[1],w=Math.round(Math.min(5750000,7900000*1040/h)),size=' cx="'+w+'" cy="'+Math.round(w*h/1040)+'"'
+i++;files['word/media/'+i+'.png']=await png6(svg);links+='<Relationship Id="i'+i+'" Type="'+o+'/image" Target="media/'+i+'.png"/>'
+body+='<w:p><w:r><w:drawing><wp:inline><wp:extent'+size+'/><wp:docPr id="'+i+'" name="Plot '+i+'"/><a:graphic><a:graphicData uri="'+dr+'picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="'+i+'" name="Plot"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="i'+i+'"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext'+size+'/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>'}}
+body+=p(L('Referências metodológicas','Methodological references','Referencias metodológicas'),true)+p('Röver, Knapp & Friede (2015). doi:10.1186/s12874-015-0091-1')+p('Higgins et al. (2003). doi:10.1136/bmj.327.7414.557')
+files['word/document.xml']='<w:document xmlns:w="'+ns+'wordprocessingml/2006/main" xmlns:r="'+o+'" xmlns:wp="'+dr+'wordprocessingDrawing" xmlns:a="'+dr+'main" xmlns:pic="'+dr+'picture"><w:body>'+body+'</w:body></w:document>'
+files['_rels/.rels']='<Relationships xmlns="'+rel+'"><Relationship Id="r1" Type="'+o+'/officeDocument" Target="word/document.xml"/></Relationships>'
+files['word/_rels/document.xml.rels']='<Relationships xmlns="'+rel+'">'+links+'</Relationships>'
+files['[Content_Types].xml']='<Types xmlns="'+ns+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'
+download('METALIS.docx',pack6(files),'application/vnd.openxmlformats-officedocument.wordprocessingml.document')}
+
 go(0)
 </script></html>
