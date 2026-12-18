@@ -1,0 +1,18 @@
+METALIS 2.001.2027 | GPCET
+
+GitHub Pages
+Extraia o ZIP. Substitua index.html na raiz do repositório e mantenha LICENSE-PDFJS.txt. O servidor Python é opcional e roda somente no computador. Não envie projetos, PDFs ou credenciais ao repositório.
+
+Primeira revisão
+1. Abra o projeto .metalis. Preserve o original e salve a revisão com outro nome.
+2. Entre em Assistente IA e selecione uma publicação. Para testar com o corpus de IA, busque 31.pdf e a página 15.
+3. Confira o trecho no PDF. A extração pode omitir o cabeçalho da tabela, a codificação ou o n analisado. Complete com o texto da mesma página. Entrada manual permite indicar outra página.
+4. Clique em Copiar pedido ou Baixar pedido. Envie o pedido ao ChatGPT se tiver autorização para compartilhar o conteúdo. Cole a resposta JSON na mesma tela e informe o modelo. Não troque de tela enquanto aguarda. Cada pedido extrai um efeito.
+5. Clique em Conferir resposta. A verificação compara página, identificador, citação e presença dos números. Não comprova a interpretação, a ordem dos grupos ou a independência. Tabelas complexas podem exigir extração manual.
+6. Confirme os dados no original antes de criar o rascunho. Em Outros efeitos, vincule o estudo e revise a amostra antes de selecionar Usar. A opção Revisar registra uma pendência sem efeito. Descartar registra a decisão sobre a sugestão, sem excluir o artigo.
+7. Salve o estudo. O histórico inclui o modelo informado, data, trecho e decisão. Trate o projeto como documento de pesquisa.
+
+Conexão direta local opcional
+Instale Python 3 e Ollama com um modelo de texto local. Mantenha o Ollama ativo e execute no terminal da pasta extraída
+py iniciar.py
+No Linux ou macOS use python3 iniciar.py. Acesse http://127.0.0.1:8765 e mantenha o terminal aberto. Em Assistente IA, expanda Ollama, clique em Listar modelos, selecione um modelo local e clique em Analisar. Confira a resposta como no passo 5. Ctrl+C encerra o servidor. O pacote não contém pesos de modelos. Use somente modelos locais conhecidos. O servidor consulta o Ollama na porta 11434.
