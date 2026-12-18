@@ -1,13 +1,17 @@
-METALIS 2.002.2027
-No GitHub Pages, substitua index.html na raiz. Mantenha LICENSE-PDFJS.txt. Não publique os textos, respostas ou estudos no GitHub.
+METALIS 2.004.2027 | Importação de lotes
+No GitHub, substitua index.html e mantenha as licenças junto dele. Não publique os estudos nem os PDFs. Para uso local, extraia o ZIP e abra index.html em Chrome ou Edge atual. O leitor está incorporado. Use HTTPS em hospedagem.
 
-Abra o seu .metalis, entre em Assistente IA e clique em Carregar páginas do estudo. Escolha Paginas_IA_155.json somente se o projeto for o mesmo corpus dos 155 PDFs. A associação verifica nome e número de páginas. Confira a identidade dos artigos. Salve como novo estudo, pois o projeto passa a conter textos dos artigos. Para atualizar um documento individual, escolha a publicação e carregue o PDF de mesmo nome.
+Em Visão geral, clique em Importar ZIP/RAR. Use Ctrl para selecionar vários arquivos independentes, inclusive ZIP e RAR juntos. Os lotes são processados em sequência. Para continuar em outra sessão, salve o estudo, abra o .metalis e clique em Adicionar ZIP/RAR. Use Novo estudo para começar outra coleção.
+Confira o resumo de cada lote. O projeto guarda nome do lote e SHA-256 para PDFs importados nesta versão. Arquivos iguais são ignorados. Versões diferentes de um artigo precisam de revisão. Projetos antigos não contêm os hashes, por isso adicione apenas arquivos novos.
+Use arquivos independentes, sem senha. Não use volumes divididos .part1.rar ou .z01. Limite de 160 MB por PDF. O tamanho do lote depende da memória disponível. Se necessário, divida em arquivos independentes menores. Salve após cada lote se houver pouca memória.
+Leitura de arquivos com libarchive.js 2.0.2 (MIT), distribuição adaptada para extração sequencial local em Web Worker, com WebAssembly incorporado. https://github.com/nika-begiashvili/libarchivejs
 
-Teste de importação com o projeto original de 155 PDFs
-Selecione 01.pdf e a página 7 após carregar o arquivo de páginas. Não altere o texto. Clique em Gerar pedido. Informe Exemplo de teste no campo do modelo. Importe Exemplo_01_p7.json e clique em Conferir resposta. Deve aparecer a opção de registrar pendência. Não precisa gravar este teste.
+Abra seu estudo e entre em Assistente IA. Escolha artigo e página.
+Se aparecer Texto parcial, clique em Completar texto e escolha o PDF correspondente ou o METALIS_IA_155_Com_Paginas.metalis do mesmo corpus. A importação usa o nome do PDF e o número de páginas quando disponível. Confira a identidade dos artigos. O programa copia os textos e mantém as decisões do estudo aberto. Salve o estudo atualizado como nova cópia.
 
-Uso normal
-Clique em Copiar pedido. Se houver bloqueio, selecione o texto do pedido e pressione Ctrl+C. Você também pode baixar o TXT. Envie o pedido ao assistente externo somente se puder compartilhar o texto. Cole o JSON devolvido pela IA ou importe a resposta em TXT ou JSON. Confira o modelo utilizado, a citação, o desfecho e os números no artigo. O vínculo depende do identificador do documento, página e texto do pedido. Se editar o texto, gere novo pedido. Os pedidos da versão 2.001 precisam ser refeitos.
+Confira o conteúdo em Ver ou editar texto da página antes de compartilhar. Clique em Copiar para o ChatGPT. Envie o texto ao ChatGPT somente se autorizado. Cole a resposta no campo do METALIS. A conferência é automática. O programa verifica a presença da citação e dos números, mas a interpretação precisa de revisão no PDF. Confirme o desfecho, o desenho, o tamanho da amostra, a direção e a independência. Os rascunhos permanecem desmarcados.
+
+Outras opções reúne a importação de arquivos, a identificação do modelo e a conexão local. O histórico fica recolhido abaixo.
 Conexão direta local opcional
 Instale Python 3 e Ollama com um modelo de texto local. Mantenha o Ollama ativo e execute no terminal da pasta extraída
 py iniciar.py
