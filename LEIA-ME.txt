@@ -1,17 +1,13 @@
-METALIS 2.001.2027 | GPCET
+METALIS 2.002.2027
+No GitHub Pages, substitua index.html na raiz. Mantenha LICENSE-PDFJS.txt. Não publique os textos, respostas ou estudos no GitHub.
 
-GitHub Pages
-Extraia o ZIP. Substitua index.html na raiz do repositório e mantenha LICENSE-PDFJS.txt. O servidor Python é opcional e roda somente no computador. Não envie projetos, PDFs ou credenciais ao repositório.
+Abra o seu .metalis, entre em Assistente IA e clique em Carregar páginas do estudo. Escolha Paginas_IA_155.json somente se o projeto for o mesmo corpus dos 155 PDFs. A associação verifica nome e número de páginas. Confira a identidade dos artigos. Salve como novo estudo, pois o projeto passa a conter textos dos artigos. Para atualizar um documento individual, escolha a publicação e carregue o PDF de mesmo nome.
 
-Primeira revisão
-1. Abra o projeto .metalis. Preserve o original e salve a revisão com outro nome.
-2. Entre em Assistente IA e selecione uma publicação. Para testar com o corpus de IA, busque 31.pdf e a página 15.
-3. Confira o trecho no PDF. A extração pode omitir o cabeçalho da tabela, a codificação ou o n analisado. Complete com o texto da mesma página. Entrada manual permite indicar outra página.
-4. Clique em Copiar pedido ou Baixar pedido. Envie o pedido ao ChatGPT se tiver autorização para compartilhar o conteúdo. Cole a resposta JSON na mesma tela e informe o modelo. Não troque de tela enquanto aguarda. Cada pedido extrai um efeito.
-5. Clique em Conferir resposta. A verificação compara página, identificador, citação e presença dos números. Não comprova a interpretação, a ordem dos grupos ou a independência. Tabelas complexas podem exigir extração manual.
-6. Confirme os dados no original antes de criar o rascunho. Em Outros efeitos, vincule o estudo e revise a amostra antes de selecionar Usar. A opção Revisar registra uma pendência sem efeito. Descartar registra a decisão sobre a sugestão, sem excluir o artigo.
-7. Salve o estudo. O histórico inclui o modelo informado, data, trecho e decisão. Trate o projeto como documento de pesquisa.
+Teste de importação com o projeto original de 155 PDFs
+Selecione 01.pdf e a página 7 após carregar o arquivo de páginas. Não altere o texto. Clique em Gerar pedido. Informe Exemplo de teste no campo do modelo. Importe Exemplo_01_p7.json e clique em Conferir resposta. Deve aparecer a opção de registrar pendência. Não precisa gravar este teste.
 
+Uso normal
+Clique em Copiar pedido. Se houver bloqueio, selecione o texto do pedido e pressione Ctrl+C. Você também pode baixar o TXT. Envie o pedido ao assistente externo somente se puder compartilhar o texto. Cole o JSON devolvido pela IA ou importe a resposta em TXT ou JSON. Confira o modelo utilizado, a citação, o desfecho e os números no artigo. O vínculo depende do identificador do documento, página e texto do pedido. Se editar o texto, gere novo pedido. Os pedidos da versão 2.001 precisam ser refeitos.
 Conexão direta local opcional
 Instale Python 3 e Ollama com um modelo de texto local. Mantenha o Ollama ativo e execute no terminal da pasta extraída
 py iniciar.py
