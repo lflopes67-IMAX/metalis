@@ -1,4 +1,5 @@
-METALIS 2.005.2027 | Passo a passo do estudo
+METALIS 2.006.2027 | Conferência de duplicidades e Assistente IA
+Salve o projeto antes de atualizar. Abra seu .metalis e acesse 02 – Documentos. O sistema compara automaticamente arquivos e dados bibliográficos disponíveis. Revise os pares, registre as decisões e salve o estudo. A indicação de duplicata não exclui o registro. Faça a exclusão quantitativa em Diagnóstico e reconcilie o PRISMA. O pedido bibliográfico para IA exige cópia manual após revisão do conteúdo. Clique no alerta para atualizar o pedido. A seleção por página no assistente de extração é independente.
 Antes de atualizar, salve o estudo atual. Em Abrir, selecione o .metalis. Não reimporte os lotes já salvos.
 Na Visão geral, expanda uma etapa e use o botão para acessar a ferramenta. Volte ao roteiro e confirme o trabalho realizado. Na etapa 5, escolha entre somente RSL e avaliação quantitativa. Essa escolha organiza as etapas e não desmarca efeitos. A inclusão de novos PDFs reinicia as confirmações. Salve o progresso após cada sessão.
 No GitHub, substitua index.html e mantenha as licenças junto dele. Não publique os estudos nem os PDFs. Para uso local, extraia o ZIP e abra index.html em Chrome ou Edge atual. O leitor está incorporado. Use HTTPS em hospedagem.
