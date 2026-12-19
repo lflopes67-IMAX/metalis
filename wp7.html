@@ -1,0 +1,50 @@
+<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>METALIS · WP7</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#173447;background:#eff5f4;font:16px/1.55 system-ui}header{background:#113248;color:white}main,nav{width:min(92%,850px);margin:auto;padding:23px 0}nav{display:flex;justify-content:space-between}a{color:#00675e;font-weight:600}nav a{color:#b9eee2}article{border-radius:12px;background:white;border:1px solid #cdded9;border-top:3px solid #008275;padding:22px;margin:15px 0}h1,h2{line-height:1.25;margin:8px 0 14px}h1{font-size:28px}h2{font-size:21px}button,select,input{padding:11px;border:1px solid #b2c6c9;border-radius:7px;color:inherit;background:white;font:inherit;max-width:100%;margin:5px 0}button{cursor:pointer}button.primary{background:#007465;color:white;font-weight:600}button:disabled{opacity:.5;cursor:wait}small,summary{color:#476575}summary{cursor:pointer}#error:not(:empty){background:#fff3d9;padding:15px;color:#813b10}#path{overflow-wrap:anywhere}progress{width:100%;accent-color:#007465}strong{color:#007465}
+</style>
+<header><nav><b>METALIS &nbsp; 3.001.2027</b><a href="/" target="_blank">Sistema completo ↗</a></nav></header>
+<main><small>HEALTHCARE &nbsp; / &nbsp; WP7 &nbsp; / &nbsp; VERIFICAÇÃO B</small><h1>Codificação independente</h1>
+<p>TXT · Ollama local · 20 estudos · 251 classificações</p>
+<article><strong id=stage></strong><h2 id=title>Verificando a sessão…</h2><div id=content></div><p id=error role=alert></p></article>
+<details><summary>Protocolo e arquivos locais</summary>
+<p>O piloto usa Dahl (2003) e WP4, fora do cálculo. Cada consulta contém um texto e seu codebook. O modelo local é externo ao METALIS. Temperatura 0, semente 42, janela de 49.152 tokens e limite de 4.096 tokens de resposta. A página segue o marcador do TXT. O sistema verifica citações, campos e categorias. A interpretação do modelo requer avaliação científica.</p>
+<p>Não altere nem compartilhe a pasta abaixo. A trava vale para esta instalação e conta de usuário. A confirmação dos formulários depende da sua declaração.</p><small id=path></small></details>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+let key='',sending=false
+async function post(op,data={}){
+ let r=await fetch('/wp7/'+op,{method:'POST',headers:{'Content-Type':op==='import'?'application/octet-stream':'application/json'},body:op==='import'?data:JSON.stringify(data)})
+ if(!r.ok)throw Error('Falha na operação local.')
+ let a=await r.json();if(a.error)throw Error(a.error);return a
+}
+async function send(op,data){
+ if(sending)return
+ sending=true
+ try{await post(op,data);key='';await refresh()}catch(e){el('error').textContent=e.message}finally{sending=false}
+}
+async function list(){
+ let m=el('model');m.replaceChildren();el('pilot').disabled=true
+ try{let names=await post('models');if(!names.length)throw Error('Instale um modelo local antes de iniciar.');m.add(new Option('Escolha um modelo local',''));for(let name of names)m.add(new Option(name,name));m.onchange=()=>el('pilot').disabled=!m.value;el('error').textContent=''}catch(e){el('error').textContent=e.message}
+}
+async function refresh(){
+ try{
+ let s=await (await fetch('/status',{cache:'no-store'})).json()
+ if(key===JSON.stringify(s))return
+ key=JSON.stringify(s)
+ let n=s.stage
+ el('error').textContent=s.notice;el('path').textContent=s.path
+ el('stage').textContent=['01 / ENTRADA','02 / PILOTO','03 / CONGELAMENTO','04 / EXECUÇÃO','04 / EXECUÇÃO','05 / CUSTÓDIA','06 / EXPORTAÇÃO'][n]
+ function panel(title,html){el('title').textContent=title;el('content').innerHTML=html}
+ if(s.busy)return panel('Processando no computador', '<p>Mantenha o terminal aberto até a conclusão.</p>'+(n===4?'<progress max=20 value="'+s.progress+'"></progress>'+s.progress+' de 20 respostas recebidas.':'<progress></progress>'))
+ if(n===0){panel('Escolha o pacote do João','<p>Selecione o arquivo original <b>METALIS_20_estudos.zip</b> sem descompactar. O manuscrito e o S1 ficam fora do processo.</p><input id=file type=file accept=".zip"><p>Esta etapa só confere o pacote e os modelos de saída.</p>');el('file').onchange=e=>{if(e.target.files.length)send('import',e.target.files[0])};return}
+ if(n===4||n===1&&s.pilotStarted)return panel('Execução interrompida','<p>Os arquivos já recebidos estão preservados. Não execute outra cópia. Registre a ocorrência e consulte o responsável pelo protocolo.</p>')
+ if(n===1){panel('Piloto de Dahl (2003)','<p>WP4 · 12 códigos. Os 20 textos continuam bloqueados.</p><select id=model></select> <button onclick="list()">Atualizar modelos</button><p><button class=primary id=pilot disabled onclick="send(\'pilot\',{model:el(\'model\').value})">Executar somente o piloto</button></p><small>Escolha um modelo de texto que suporte 49.152 tokens. Confira a memória disponível antes de iniciar.</small>');await list();return}
+ if(n===2){panel('Confira as 12 respostas do piloto','<p id=modelname></p><a href="/piloto.zip" download>Baixar piloto e configuração</a><p>Antes de congelar, verifique a saída e confirme a convenção para ausência sem evidência literal (Full text / No supporting evidence identified.). Valence admite apenas positive, negative ou ambivalent. Se esses critérios forem inadequados, pare aqui.</p><button id=freeze class=primary>Congelar configuração</button>');el('modelname').textContent=s.info.model+' · '+s.info.date;el('freeze').onclick=()=>{if(confirm('Conferiu o piloto e confirmou as regras? O congelamento não inicia os 20 textos.'))send('freeze',{confirmed:true})};return}
+ if(n===3){panel('Configuração congelada','<p>Inicie somente quando puder manter o computador ligado, sem suspensão. Cada texto será enviado uma única vez ao modelo local.</p><button class=primary id=run>Executar os 20 textos</button>');el('run').onclick=()=>{if(confirm('Iniciar a única rodada oficial? Não haverá repetição automática.'))send('run',{confirmed:true})};return}
+ if(n===5){panel('Saída preservada · 251 linhas','<p>Aguarde a devolução dos três formulários do João. Nenhuma saída foi enviada.</p><button id=release>Já recebi os três formulários</button>');el('release').onclick=()=>{if(confirm('Confirma que recebeu os três formulários completos?'))send('release',{confirmed:true})};return}
+ panel('Exportação liberada','<a href="/resultado.zip" download>Baixar CSV, respostas brutas e registro da execução</a><p>O envio ao João é manual.</p>')
+ }catch(e){key='';el('error').textContent='Verifique se o terminal do METALIS permanece aberto.'}
+}
+refresh();setInterval(refresh,2500)
+</script></html>
