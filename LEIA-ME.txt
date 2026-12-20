@@ -1,4 +1,4 @@
-METALIS 4.003.2027 | GPCET · UFSM
+METALIS 4.004.2027 | GPCET · UFSM
 Descompacte e abra index.html no Chrome ou Edge atualizado. Para hospedar, publique os arquivos deste ZIP no repositório do METALIS. Mantenha os projetos pessoais fora do repositório público.
 
 O sistema inicia na Visão geral. Para o WP7 do João, acesse Manual e expanda Projeto do João · WP7. As instruções específicas dessa etapa estão em WP7.txt.
@@ -12,3 +12,10 @@ Bibliometria e temas
 
 O projeto demonstrativo reúne os 72 registros do Quadro 1, com dimensões transcritas de suas marcações. As referências associadas por sobrenome e ano são provisórias. Não há PDFs, listas completas de autores, descritores completos nem dados para calcular efeitos nesse projeto. Bradford é exploratório. As fontes são ordenadas por frequência decrescente e nome e não são divididas entre zonas. Somente registros com fonte entram nessa análise.
 Em Fontes e Bradford, escolha Tradução livre para leitura ou Nome oficial para publicação. Use Editar traduções para personalizar rótulos no estudo. Autores, identificadores e dados originais do Excel são preservados.
+
+Da leitura dos PDFs à meta-análise
+1. Em Visão geral, importe o ZIP de PDFs ou abra o .metalis com os documentos. Um projeto apenas bibliométrico não inclui as estimativas. Guarde os PDFs originais e salve o estudo antes de mudar de projeto.
+2. Clique em Ver pistas em Confiabilidade. Confira se o alfa se refere à escala aplicada na amostra do próprio artigo. Descarte valores de outras pesquisas citadas e o alfa de significância estatística.
+3. Em Extração, registre a fonte, o domínio, n (participantes analisados), m (itens daquela dimensão), alfa e a página ou tabela. Selecione após revisar. Não substitua o alfa por confiabilidade composta. Confira se artigos diferentes usam a mesma amostra. Para correlações ou comparações, use Outros efeitos.
+4. Volte ao Passo a passo e abra Diagnóstico. Corrija pendências e verifique se as medidas representam o mesmo construto. Uma dimensão temática atribuída ao artigo não equivale a uma escala mensurada.
+5. Em Meta-análise, examine o alfa por domínio, IC e heterogeneidade. Para o conjunto dos modelos, abra Relatório. Salve o estudo em arquivo .metalis. Se não houver dados comparáveis, registre a razão e faça uma síntese descritiva.
