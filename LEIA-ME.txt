@@ -1,4 +1,4 @@
-METALIS 4.007.2027 | GPCET · UFSM
+METALIS 4.008.2027 | GPCET · UFSM
 Descompacte e abra index.html no Chrome ou Edge atualizado. Para hospedar, publique os arquivos deste ZIP no repositório do METALIS. Mantenha os projetos pessoais fora do repositório público.
 
 O sistema inicia na Visão geral. Para o WP7 do João, acesse Manual e expanda Projeto do João · WP7. As instruções específicas dessa etapa estão em WP7.txt.
@@ -23,3 +23,7 @@ Da leitura dos PDFs à meta-análise
 4.007 — Descritores
 Abra o estudo .metalis que contém os textos dos PDFs ou importe o ZIP original. Em 12, use Conferir descritores e sugestões. O sistema procura listas nas quatro primeiras páginas de texto extraído e, em novos uploads, nos metadados Keywords. Só preenche campos vazios vinculados aos PDFs. Confira os termos, a página e o trecho. A leitura automática pode incorporar trechos vizinhos ou perder palavras em tabelas e imagens.
 Quando não houver lista, a tela sugere palavras do título ou recorrentes no resumo quando disponíveis. Só entram após seleção e aplicação. Para estudar apenas palavras-chave dos autores, não aceite essas sugestões. Registre as decisões no Excel de conferência. Separe os termos por ponto e vírgula. Defina equivalências de singular, plural e traduções em Sinônimos no módulo 13. Confira os anos para o Sankey. Salve como novo arquivo antes de fechar.
+
+4.008 — Recuperar descritores em estudo já aberto
+Salve uma cópia de segurança. Abra o módulo 12. Clique em Reler ZIP sem substituir o estudo e escolha exclusivamente o ZIP original do projeto. O vínculo usa o nome do PDF sem a pasta, ignorando maiúsculas e minúsculas. Nomes repetidos ou ausentes não são associados. O sistema relê localmente até cinco páginas por PDF, preserva os dados estatísticos e mantém os descritores já preenchidos. Não faz OCR.
+Confira trechos e termos extraídos. As listas incertas e sugestões por frequência exigem seleção manual. Não misture sugestões com palavras-chave de autor sem definir e documentar o critério. Salve uma nova cópia .metalis. As páginas iniciais relidas ficam nessa cópia. O Excel de conferência pode conter trechos dos documentos.
