@@ -1,11 +1,16 @@
-METALIS 4.010.2027 | GPCET · UFSM
+METALIS 4.011.2027 | GPCET · UFSM
 Descompacte e abra index.html no Chrome ou Edge atualizado. Para hospedar, publique os arquivos deste ZIP no repositório do METALIS. Mantenha os projetos pessoais fora do repositório público.
 
 O sistema inicia na Visão geral. Para o WP7 do João, acesse Manual e expanda Projeto do João · WP7. As instruções específicas dessa etapa estão em WP7.txt.
 
+Pacotes do METALIS SEARCH
+Abra o ZIP na Visão geral. A aba 12 mostra os registros do conjunto escolhido, inclusive os sem PDF. Salve o estudo em .metalis. Mantenha os arquivos originais em uma pasta privada.
+Para atualizar, abra o .metalis e entre na aba 12. Use Anexar PDF ao registro ou Completar com ZIP do SEARCH. O segundo botão procura vínculos únicos por DOI ou, na ausência de DOI, título e ano. PDFs já vinculados são preservados. Verifique os textos e salve outra vez. Importar ZIP na Visão geral inicia outro estudo.
+A bibliometria utiliza metadados. A meta-análise exige estimativas comparáveis verificadas e amostras independentes.
+
 Bibliometria e temas
 1. Abra o projeto Corpus_Turismo_72.metalis fornecido separadamente ou escolha Bibliometria e temas. Importar Excel aceita o modelo do módulo e a aba Para triagem do METALIS SEARCH. Salve o estudo antes de substituir dados.
-2. Para pacotes com PDF, use Importar ZIP de PDFs na Visão geral. Esse comando substitui o estudo. Pacotes do SEARCH com Transferencia.json são associados pelo nome do PDF e número do registro. Confira o DOI. Com um ZIP de PDFs a aba 12 utiliza automaticamente os documentos do estudo. Confira o preenchimento dos campos antes de interpretar os gráficos.
+2. Para pacotes com ou sem PDF, use Importar ZIP de PDFs ou do SEARCH na Visão geral. Esse comando substitui o estudo. Pacotes do SEARCH com Transferencia.json são associados pelo nome do PDF e número do registro. Confira o DOI. Com um ZIP de PDFs a aba 12 utiliza automaticamente os documentos do estudo. Confira o preenchimento dos campos antes de interpretar os gráficos.
 3. Revise a seleção. Registros para triagem ainda não passaram pela decisão final de inclusão. Marque apenas os estudos elegíveis. A seleção bibliométrica é independente da seleção de efeitos. Revise as duplicidades antes de calcular.
 4. Edite fontes e anos. Separe autores, descritores e dimensões por ponto e vírgula. Uniformize grafias. O módulo conta ocorrências por documento, sem inferir temas a partir do texto completo. A matriz registra coocorrências de pares. Não mede causalidade.
 5. Clique nas figuras e confira os documentos de origem. English troca rótulos das figuras, mantendo o texto da pesquisa. O Excel contém todas as tabelas. Use Salvar estudo para guardar as alterações em um projeto local.
