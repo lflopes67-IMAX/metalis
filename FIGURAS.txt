@@ -1,4 +1,4 @@
-METALIS 4.005.2027 | Figuras avançadas | GPCET · UFSM
+METALIS 4.006.2027 | Figuras avançadas | GPCET · UFSM
 
 1. Descompacte o ZIP e abra index.html no Chrome ou Edge. Use Abrir para retomar um .metalis. Salve em arquivo separado para preservar o original.
 2. Em 12 · Bibliometria e temas, confira a seleção, os anos e os descritores de cada documento. Separe termos por ponto e vírgula. Os gráficos dependem dos campos conferidos. Um PDF sem descritores registrados não gera termos automaticamente neste módulo.
@@ -12,3 +12,7 @@ METALIS 4.005.2027 | Figuras avançadas | GPCET · UFSM
 Método e limites
 A rede usa contagem binária por documento. Os termos mais frequentes são selecionados com desempate alfabético. Grupos começam com um termo cada. A cada passo une-se o par com maior ganho positivo de modularidade ponderada na rede de contagens. A ordem resolve empates. O rótulo é o termo mais frequente do grupo. O mapa usa e = coocorrência² / produto das frequências. Centralidade = 10 × soma de e nas ligações externas. Densidade = 100 × soma de e nos pares internos únicos / número de termos. O Sankey repete o agrupamento em cada período. É uma implementação própria, sem equivalência validada com Bibliometrix ou VOSviewer.
 Os modelos usam REML e Hartung–Knapp modificado. IP aproximado de 95% para k ≥ 3 na escala de análise = média ± t(0,975, k−2) × raiz(τ² + EP²). Retorno à escala da medida após o cálculo. Para Pearson, transformação z de Fisher. Para alfa, transformação −ln(1−α). Com poucos estudos, o IP pode ser muito instável. O IP não é o IC da média. O tamanho do quadrado representa o peso. O losango indica a estimativa agregada e a linha escura indica o IC. A faixa clara indica o IP.
+
+4.006 · Forest plot e Efeitos agregados
+Científico mostra IC, I² e τ² e inicia o alfa na escala 0–1. Diagnóstico completo ativa a predição e a escala automática. As caixas permitem personalizar ambos. Uma seta indica um limite abaixo da escala fixa. Consulte os números à direita e no Excel. Desmarque Escala 0 a 1 para ver toda a extensão. O Excel conserva as estimativas sem corte. A apresentação não altera os cálculos.
+Ordene pela estimativa ou escolha Personalizada e use as setas. O efeito agregado permanece no final do gráfico individual. O botão 100% restaura a largura da tela. Salve o estudo para manter as preferências. A tradução reconhece os nomes das dimensões cadastradas e preserva os nomes próprios e termos livres.
