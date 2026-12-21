@@ -1,4 +1,4 @@
-METALIS 4.012.2027 | GPCET · UFSM
+METALIS 4.013.2027 | GPCET · UFSM
 Descompacte e abra index.html no Chrome ou Edge atualizado. Para hospedar, publique os arquivos deste ZIP no repositório do METALIS. Mantenha os projetos pessoais fora do repositório público.
 
 O sistema inicia na Visão geral. Para o WP7 do João, acesse Manual e expanda Projeto do João · WP7. As instruções específicas dessa etapa estão em WP7.txt.
@@ -36,3 +36,6 @@ Confira trechos e termos extraídos. As listas incertas e sugestões por frequê
 14 · PRISMA
 Importe o pacote original do SEARCH na Visão geral. A aba PRISMA lê a planilha completa, mesmo que o pacote contenha somente uma seleção. Nos estudos SEARCH anteriores, abra o .metalis e selecione o ZIP na aba PRISMA para associar as contagens. Salve uma nova cópia.
 A conferência permanece pendente até a revisão. Anote os encaminhamentos adicionais acumulados. Confira as decisões posteriores com seu protocolo. Campos vazios indicam falta de informação. O formulário de estudos sem vínculo com o SEARCH permanece no formato anterior.
+
+12 · Triagem por título e resumo
+Abra o estudo do SEARCH e selecione Iniciar ou retomar triagem. Filtre por grupo, decisão ou termo. Os grupos temáticos usam a classificação registrada nas observações do projeto Elise_743. Outros estudos sem essa classificação ficam em Outros registros ou Para triagem. Registre a decisão e salve o estudo. Use Todas as decisões para revisar. A conferência de textos completos, a atualização do PRISMA e a seleção bibliométrica são independentes.
