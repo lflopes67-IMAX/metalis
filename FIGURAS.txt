@@ -1,4 +1,4 @@
-METALIS 4.006.2027 | Figuras avançadas | GPCET · UFSM
+METALIS 4.007.2027 | Figuras avançadas | GPCET · UFSM
 
 1. Descompacte o ZIP e abra index.html no Chrome ou Edge. Use Abrir para retomar um .metalis. Salve em arquivo separado para preservar o original.
 2. Em 12 · Bibliometria e temas, confira a seleção, os anos e os descritores de cada documento. Separe termos por ponto e vírgula. Os gráficos dependem dos campos conferidos. Um PDF sem descritores registrados não gera termos automaticamente neste módulo.

@@ -1,4 +1,4 @@
-METALIS 4.006.2027 | GPCET · UFSM
+METALIS 4.007.2027 | GPCET · UFSM
 Descompacte e abra index.html no Chrome ou Edge atualizado. Para hospedar, publique os arquivos deste ZIP no repositório do METALIS. Mantenha os projetos pessoais fora do repositório público.
 
 O sistema inicia na Visão geral. Para o WP7 do João, acesse Manual e expanda Projeto do João · WP7. As instruções específicas dessa etapa estão em WP7.txt.
@@ -19,3 +19,7 @@ Da leitura dos PDFs à meta-análise
 3. Em Extração, registre a fonte, o domínio, n (participantes analisados), m (itens daquela dimensão), alfa e a página ou tabela. Selecione após revisar. Não substitua o alfa por confiabilidade composta. Confira se artigos diferentes usam a mesma amostra. Para correlações ou comparações, use Outros efeitos.
 4. Volte ao Passo a passo e abra Diagnóstico. Corrija pendências e verifique se as medidas representam o mesmo construto. Uma dimensão temática atribuída ao artigo não equivale a uma escala mensurada.
 5. Em Meta-análise, examine o alfa por domínio, IC e heterogeneidade. Para o conjunto dos modelos, abra Relatório. Salve o estudo em arquivo .metalis. Se não houver dados comparáveis, registre a razão e faça uma síntese descritiva.
+
+4.007 — Descritores
+Abra o estudo .metalis que contém os textos dos PDFs ou importe o ZIP original. Em 12, use Conferir descritores e sugestões. O sistema procura listas nas quatro primeiras páginas de texto extraído e, em novos uploads, nos metadados Keywords. Só preenche campos vazios vinculados aos PDFs. Confira os termos, a página e o trecho. A leitura automática pode incorporar trechos vizinhos ou perder palavras em tabelas e imagens.
+Quando não houver lista, a tela sugere palavras do título ou recorrentes no resumo quando disponíveis. Só entram após seleção e aplicação. Para estudar apenas palavras-chave dos autores, não aceite essas sugestões. Registre as decisões no Excel de conferência. Separe os termos por ponto e vírgula. Defina equivalências de singular, plural e traduções em Sinônimos no módulo 13. Confira os anos para o Sankey. Salve como novo arquivo antes de fechar.
