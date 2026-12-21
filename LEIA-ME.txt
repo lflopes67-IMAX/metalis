@@ -1,4 +1,4 @@
-METALIS 4.013.2027 | GPCET · UFSM
+METALIS 4.014.2027 | GPCET · UFSM
 Descompacte e abra index.html no Chrome ou Edge atualizado. Para hospedar, publique os arquivos deste ZIP no repositório do METALIS. Mantenha os projetos pessoais fora do repositório público.
 
 O sistema inicia na Visão geral. Para o WP7 do João, acesse Manual e expanda Projeto do João · WP7. As instruções específicas dessa etapa estão em WP7.txt.
@@ -39,3 +39,7 @@ A conferência permanece pendente até a revisão. Anote os encaminhamentos adic
 
 12 · Triagem por título e resumo
 Abra o estudo do SEARCH e selecione Iniciar ou retomar triagem. Filtre por grupo, decisão ou termo. Os grupos temáticos usam a classificação registrada nas observações do projeto Elise_743. Outros estudos sem essa classificação ficam em Outros registros ou Para triagem. Registre a decisão e salve o estudo. Use Todas as decisões para revisar. A conferência de textos completos, a atualização do PRISMA e a seleção bibliométrica são independentes.
+
+15 · Indicadores
+Abra o estudo e clique em Indicadores. A pesquisa local compara expressões configuráveis com frases dos resumos e páginas dos PDFs. O conjunto inicial foi elaborado para comunicação em oncologia pediátrica. Em outros projetos adapte as regras antes da análise. A prioridade por contexto usa expressões de comunicação em inglês, português e espanhol. A presença de termos não comprova pertinência.
+Revise o trecho no original. Marque as fontes adequadas, edite a proposta e aceite, rejeite ou deixe pendente. A edição de um enunciado ou das fontes reabre a revisão. Clique em Salvar estudo para conservar as decisões. O recorte limita as fontes disponíveis para o Word. Confira todas as fontes marcadas antes de exportar. No VALIDA selecione Questionário Word e respostas em Excel. Os especialistas ainda devem avaliar os itens.
