@@ -1,29 +1,9 @@
-METALIS 4.010.2027 | GPCET · UFSM
-Descompacte e abra index.html no Chrome ou Edge atualizado. Para hospedar, publique os arquivos deste ZIP no repositório do METALIS. Mantenha os projetos pessoais fora do repositório público.
+METALIS SEARCH 1.009.2027 | GPCET · UFSM
+Extraia o ZIP e abra index.html. Para o GitHub Pages do METALIS SEARCH, substitua o index.html. Guarde buscas e referências pessoais fora do repositório público.
 
-O sistema inicia na Visão geral. Para o WP7 do João, acesse Manual e expanda Projeto do João · WP7. As instruções específicas dessa etapa estão em WP7.txt.
-
-Bibliometria e temas
-1. Abra o projeto Corpus_Turismo_72.metalis fornecido separadamente ou escolha Bibliometria e temas. Importar Excel aceita o modelo do módulo e a aba Para triagem do METALIS SEARCH. Salve o estudo antes de substituir dados.
-2. Para pacotes com PDF, use Importar ZIP de PDFs na Visão geral. Esse comando substitui o estudo. Pacotes do SEARCH com Transferencia.json são associados pelo nome do PDF e número do registro. Confira o DOI. Com um ZIP de PDFs a aba 12 utiliza automaticamente os documentos do estudo. Confira o preenchimento dos campos antes de interpretar os gráficos.
-3. Revise a seleção. Registros para triagem ainda não passaram pela decisão final de inclusão. Marque apenas os estudos elegíveis. A seleção bibliométrica é independente da seleção de efeitos. Revise as duplicidades antes de calcular.
-4. Edite fontes e anos. Separe autores, descritores e dimensões por ponto e vírgula. Uniformize grafias. O módulo conta ocorrências por documento, sem inferir temas a partir do texto completo. A matriz registra coocorrências de pares. Não mede causalidade.
-5. Clique nas figuras e confira os documentos de origem. English troca rótulos das figuras, mantendo o texto da pesquisa. O Excel contém todas as tabelas. Use Salvar estudo para guardar as alterações em um projeto local.
-
-O projeto demonstrativo reúne os 72 registros do Quadro 1, com dimensões transcritas de suas marcações. As referências associadas por sobrenome e ano são provisórias. Não há PDFs, listas completas de autores, descritores completos nem dados para calcular efeitos nesse projeto. Bradford é exploratório. As fontes são ordenadas por frequência decrescente e nome e não são divididas entre zonas. Somente registros com fonte entram nessa análise.
-Em Fontes e Bradford, escolha Tradução livre para leitura ou Nome oficial para publicação. Use Editar traduções para personalizar rótulos no estudo. Autores, identificadores e dados originais do Excel são preservados.
-
-Da leitura dos PDFs à meta-análise
-1. Em Visão geral, importe o ZIP de PDFs ou abra o .metalis com os documentos. Um projeto apenas bibliométrico não inclui as estimativas. Guarde os PDFs originais e salve o estudo antes de mudar de projeto.
-2. Clique em Ver pistas em Confiabilidade. Confira se o alfa se refere à escala aplicada na amostra do próprio artigo. Descarte valores de outras pesquisas citadas e o alfa de significância estatística.
-3. Em Extração, registre a fonte, o domínio, n (participantes analisados), m (itens daquela dimensão), alfa e a página ou tabela. Selecione após revisar. Não substitua o alfa por confiabilidade composta. Confira se artigos diferentes usam a mesma amostra. Para correlações ou comparações, use Outros efeitos.
-4. Volte ao Passo a passo e abra Diagnóstico. Corrija pendências e verifique se as medidas representam o mesmo construto. Uma dimensão temática atribuída ao artigo não equivale a uma escala mensurada.
-5. Em Meta-análise, examine o alfa por domínio, IC e heterogeneidade. Para o conjunto dos modelos, abra Relatório. Salve o estudo em arquivo .metalis. Se não houver dados comparáveis, registre a razão e faça uma síntese descritiva.
-
-4.007 — Descritores
-Abra o estudo .metalis que contém os textos dos PDFs ou importe o ZIP original. Em 12, use Conferir descritores e sugestões. O sistema procura listas nas quatro primeiras páginas de texto extraído e, em novos uploads, nos metadados Keywords. Só preenche campos vazios vinculados aos PDFs. Confira os termos, a página e o trecho. A leitura automática pode incorporar trechos vizinhos ou perder palavras em tabelas e imagens.
-Quando não houver lista, a tela sugere palavras do título ou recorrentes no resumo quando disponíveis. Só entram após seleção e aplicação. Para estudar apenas palavras-chave dos autores, não aceite essas sugestões. Registre as decisões no Excel de conferência. Separe os termos por ponto e vírgula. Defina equivalências de singular, plural e traduções em Sinônimos no módulo 13. Confira os anos para o Sankey. Salve como novo arquivo antes de fechar.
-
-4.008 — Recuperar descritores em estudo já aberto
-Salve uma cópia de segurança. Abra o módulo 12. Clique em Reler ZIP sem substituir o estudo e escolha exclusivamente o ZIP original do projeto. O vínculo usa o nome do PDF sem a pasta, ignorando maiúsculas e minúsculas. Nomes repetidos ou ausentes não são associados. O sistema relê localmente até cinco páginas por PDF, preserva os dados estatísticos e mantém os descritores já preenchidos. Não faz OCR.
-Confira trechos e termos extraídos. As listas incertas e sugestões por frequência exigem seleção manual. Não misture sugestões com palavras-chave de autor sem definir e documentar o critério. Salve uma nova cópia .metalis. As páginas iniciais relidas ficam nessa cópia. O Excel de conferência pode conter trechos dos documentos.
+1. Preencha título e pesquisador, descritores, período e filtros. Se usar bases automáticas, execute Buscar artigos antes de adicionar lotes assistidos. Uma nova busca automática substitui a coleta. Salve uma cópia antes.
+2. Na seção Google Acadêmico e outras fontes, escolha a fonte e gere a estratégia. No Google Acadêmico, abra o link e confira a busca e os anos. Consultas com muitos sinônimos podem exigir buscas separadas. Em Scopus, Web of Science e Portal CAPES, copie a sugestão, abra o portal e ajuste a sintaxe na interface apropriada. Use seu próprio acesso quando necessário.
+3. Registre a consulta que efetivamente executou, a data, o total mostrado (opcional), os resultados examinados e o critério de parada. Anote filtros externos e ordenação. Trate a contagem estimada do portal separadamente dos registros que foram efetivamente importados.
+4. Google Acadêmico — em cada referência, escolha Citar e BibTeX. Copie as entradas completas no campo ou use arquivos. A importação aceita BibTeX simples, RIS com TY e ER, e primeira aba de XLSX ou CSV UTF-8. Cabeçalhos usuais incluem Title, Year, Authors, Source title, DOI, Abstract, Author Keywords. Confira caracteres especiais e campos ausentes. Os registros não recebem acesso aberto presumido.
+5. Confira o lote e adicione uma única vez. Para documentar uma busca sem registros incorporados, deixe os campos de referências vazios. O fluxo preliminar contabiliza referências importadas. Confira exclusões, possíveis duplicatas, DOI e dados incompletos. Em caso de múltiplas buscas, mantenha um lote por consulta. O relatório preliminar requer revisão para uso em PRISMA.
+6. Salvar busca gera o projeto .search.json, incluindo o histórico dos lotes adicionados. Baixar Excel inclui Busca assistida e Protocolo. Os arquivos dos artigos não são baixados pelo botão de busca assistida.
