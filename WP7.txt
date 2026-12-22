@@ -1,3 +1,6 @@
+METALIS 4.015.2027 | Comparar uma rodada concluída
+Extraia o programa e abra index.html. Na Visão geral clique em 16 · Concordância entre avaliadores. Selecione Joao_Healthcare_WP7.zip sem extrair e clique em Comparar resultados. Para arquivos separados expanda Tenho os dois ZIPs. Baixe Excel e Word antes de fechar. Mantenha dados e relatórios fora do GitHub. A codificação anterior permanece separada.
+
 METALIS 3.003.2027 | WP7 • Verificação B
 
 1. Extraia o ZIP do programa. Abra index.html em uma janela normal do Chrome ou Edge. Não use o terminal nem o iniciador antigo. No Manual, expanda Projeto do João e escolha Retomar WP7. Voltar ao sistema abre os outros módulos.

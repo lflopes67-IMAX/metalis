@@ -1,4 +1,7 @@
-METALIS 4.014.2027 | GPCET · UFSM
+METALIS 4.015.2027 | Comparar uma rodada concluída
+Extraia o programa e abra index.html. Na Visão geral clique em 16 · Concordância entre avaliadores. Selecione Joao_Healthcare_WP7.zip sem extrair e clique em Comparar resultados. Para arquivos separados expanda Tenho os dois ZIPs. Baixe Excel e Word antes de fechar. Mantenha dados e relatórios fora do GitHub. A codificação anterior permanece separada.
+
+METALIS 4.015.2027 | GPCET · UFSM
 Descompacte e abra index.html no Chrome ou Edge atualizado. Para hospedar, publique os arquivos deste ZIP no repositório do METALIS. Mantenha os projetos pessoais fora do repositório público.
 
 O sistema inicia na Visão geral. Para o WP7 do João, acesse Manual e expanda Projeto do João · WP7. As instruções específicas dessa etapa estão em WP7.txt.
