@@ -1,2 +1,24 @@
-METALIS 4.016.2027
-Extraia o programa, abra index.html e clique em Abrir. Selecione Joao_Healthcare_WP7.json e clique em Comparar resultados. O JSON é privado e deve ficar fora do GitHub.
+METALIS 4.017.2027 | GPCET
+Extraia o ZIP e abra index.html no Chrome ou Edge. Use Abrir para selecionar o estudo .metalis. Guarde o original. Salvar estudo baixa uma cópia local. Nunca publique estudos privados junto ao programa.
+
+05 • Meta-análise
+5.1 Alfa de Cronbach
+5.2 Correlação de Pearson
+5.3 Diferença de médias
+5.4 g de Hedges
+5.5 Mudança padronizada pré e pós
+5.6 Risco relativo
+5.7 Razão de chances
+5.8 Acurácia diagnóstica
+
+Em 5.8 use Ver exemplo fictício para testar oito tabelas sem alterar o trabalho. Volte ao estudo antes de editar dados reais.
+Localizar nos PDFs mostra pistas de páginas com texto legível. Não é OCR. Confira tudo no original. Adicione uma linha por amostra e teste. VP e FN são positivos pela referência. FP e VN são negativos pela referência. Registre instrumento, corte, padrão de referência, localização e código de amostra. Marque a conferência após a última edição.
+Cada combinação de instrumento, corte e referência é analisada separadamente. Padronize as grafias. Confira sobreposições de participantes e comparabilidade clínica. Um código de amostra repetido bloqueia a síntese do grupo. O módulo não altera o PRISMA.
+Exportar Excel inclui extração, medidas, síntese, cenários e método. Baixe gráficos SVG no próprio módulo. Não use o relatório geral para exportar 5.8.
+
+Método e limites
+Sensibilidade VP/(VP+FN), especificidade VN/(VN+FP), VPP VP/(VP+FP), VPN VN/(VN+FN). IC 95% de Wilson. RV+ = Se/(1−Sp), RV− = (1−Se)/Sp e DOR = VP×VN/(FP×FN). Valores preditivos dependem da prevalência. Não interprete valores de amostras caso-controle como preditivos populacionais.
+Síntese exploratória com pelo menos quatro amostras por grupo, limite operacional que não garante precisão. Modelo normal bivariado REML em logits, covariância aleatória não estruturada. Correção de 0,5 em todas as células da tabela com zero somente no ajuste. IC 95% de Wald. As variâncias e a correlação entre estudos quantificam a heterogeneidade. Em ajuste interior, a curva HSROC é derivada das médias e desvios padrão dos logits, sem covariáveis. Não é um segundo ajuste binomial. O gráfico não estima o corte ideal. Revisar convergência e validar em software independente antes da publicação, sobretudo com amostras pequenas. A retirada de cada estudo só produz nova síntese com ao menos quatro restantes.
+Referências para consulta
+Reitsma et al. 2005. https://doi.org/10.1016/j.jclinepi.2005.02.022
+Harbord et al. 2007. https://doi.org/10.1093/biostatistics/kxl004
