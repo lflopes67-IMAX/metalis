@@ -1,4 +1,4 @@
-METALIS 4.021.2027 | GPCET
+METALIS 4.022.2027 | GPCET
 Extraia o ZIP e abra index.html no Chrome ou Edge. Use Abrir para selecionar o estudo .metalis. Guarde o original. Salvar estudo baixa uma cópia local. Nunca publique estudos privados junto ao programa.
 
 05 • Meta-análise
@@ -40,3 +40,7 @@ Para hospedagem estática basta index.html. O iniciador e o script Python são o
 Na aba 14, para estudos com auditoria do SEARCH, confira os registros encaminhados e a lista de IDs pendentes importados. Confirme o encaminhamento somente se todos foram efetivamente enviados à triagem. Cada total é acumulado. Registre os motivos de exclusão após leitura em linhas separadas, como População incompatível: 3. Informe relatórios e estudos separadamente. Guarde a nova cópia e baixe o SVG. A área de conferência é descritiva e não representa a inclusão definitiva.
 O assistente abre a nota após guardá-la e evita guardar novamente uma resposta idêntica. Notas anteriores são preservadas.
 4.021 • Sobre e Transparência no cabeçalho e rodapé. Histórico privado opcional e modelo editável de declaração de métodos.
+
+4.022 • Aba 12 → Pré-triagem automática
+Para continuar um estudo mais recente, abra-o primeiro. Em Pré-triagem automática escolha Importar somente sugestões e selecione o arquivo .metalis preparado com as sugestões. O cruzamento exige ID, título, resumo e DOI correspondentes. Decisões, notas e sugestões existentes são protegidas. Salve uma nova cópia.
+Para outro projeto, defina os termos nas regras locais. O gerador local classifica por termos e não consulta um modelo de IA. As sugestões preparadas no estudo TEA foram feitas com assistência do ChatGPT para a pergunta específica e precisam de validação. Confira as duplicatas, os registros sem resumo e os critérios do protocolo. A pré-triagem não decide elegibilidade nem preenche o PRISMA. As decisões confirmadas ficam na aba 12. Filtrar antes de marcar. Marcar visíveis deixa de fora as exclusões. Exclusões exigem seleção individual. Baixe a planilha e salve seu estudo após a revisão.
