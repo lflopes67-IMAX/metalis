@@ -1,4 +1,4 @@
-METALIS 4.019.2027 | GPCET
+METALIS 4.020.2027 | GPCET
 Extraia o ZIP e abra index.html no Chrome ou Edge. Use Abrir para selecionar o estudo .metalis. Guarde o original. Salvar estudo baixa uma cópia local. Nunca publique estudos privados junto ao programa.
 
 05 • Meta-análise
@@ -35,3 +35,7 @@ O pedido traz o resumo dos modelos e as matrizes selecionadas, incluindo notas d
 ChatGPT • copie o pedido, cole na conversa e traga a resposta para revisão. Guarde a nota e salve o estudo. O arquivo salvo inclui o pedido e a resposta. Mantenha estudos privados fora do site.
 Ollama opcional • com Python 3, Ollama ativo e modelo local instalado, abra Iniciar_IA.bat no Windows ou execute python3 IA_local.py na pasta extraída. Use a janela aberta em http://127.0.0.1:8741 e selecione Consultar modelo via Ollama → Listar modelos. Confira se o modelo escolhido roda localmente. Encerre com Ctrl+C. Isso não é necessário para o ChatGPT manual.
 Para hospedagem estática basta index.html. O iniciador e o script Python são opcionais e destinados ao computador local.
+
+4.020 • PRISMA e histórico de IA
+Na aba 14, para estudos com auditoria do SEARCH, confira os registros encaminhados e a lista de IDs pendentes importados. Confirme o encaminhamento somente se todos foram efetivamente enviados à triagem. Cada total é acumulado. Registre os motivos de exclusão após leitura em linhas separadas, como População incompatível: 3. Informe relatórios e estudos separadamente. Guarde a nova cópia e baixe o SVG. A área de conferência é descritiva e não representa a inclusão definitiva.
+O assistente abre a nota após guardá-la e evita guardar novamente uma resposta idêntica. Notas anteriores são preservadas.
