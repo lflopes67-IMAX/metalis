@@ -1,4 +1,4 @@
-METALIS 4.020.2027 | GPCET
+METALIS 4.021.2027 | GPCET
 Extraia o ZIP e abra index.html no Chrome ou Edge. Use Abrir para selecionar o estudo .metalis. Guarde o original. Salvar estudo baixa uma cópia local. Nunca publique estudos privados junto ao programa.
 
 05 • Meta-análise
@@ -39,3 +39,4 @@ Para hospedagem estática basta index.html. O iniciador e o script Python são o
 4.020 • PRISMA e histórico de IA
 Na aba 14, para estudos com auditoria do SEARCH, confira os registros encaminhados e a lista de IDs pendentes importados. Confirme o encaminhamento somente se todos foram efetivamente enviados à triagem. Cada total é acumulado. Registre os motivos de exclusão após leitura em linhas separadas, como População incompatível: 3. Informe relatórios e estudos separadamente. Guarde a nova cópia e baixe o SVG. A área de conferência é descritiva e não representa a inclusão definitiva.
 O assistente abre a nota após guardá-la e evita guardar novamente uma resposta idêntica. Notas anteriores são preservadas.
+4.021 • Sobre e Transparência no cabeçalho e rodapé. Histórico privado opcional e modelo editável de declaração de métodos.
