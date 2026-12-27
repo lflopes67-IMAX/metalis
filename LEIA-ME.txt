@@ -1,4 +1,4 @@
-METALIS 4.018.2027 | GPCET
+METALIS 4.019.2027 | GPCET
 Extraia o ZIP e abra index.html no Chrome ou Edge. Use Abrir para selecionar o estudo .metalis. Guarde o original. Salvar estudo baixa uma cópia local. Nunca publique estudos privados junto ao programa.
 
 05 • Meta-análise
@@ -28,3 +28,10 @@ Abra 05 → 5.8 e clique em Ver resultados e viabilidade. Os gráficos conjuntos
 Para uma análise supervisionada, atribua nomes aos grupos nas matrizes, ative a opção na seção de síntese e documente a justificativa antes de confirmar. Os instrumentos continuam separados. Os cortes, informantes e referências podem diferir. Verifique essas diferenças antes de combinar. A repetição de códigos de amostra bloqueia a síntese dentro do grupo. Códigos diferentes não provam independência. Nas análises alternativas, não some duas vezes as mesmas crianças.
 O painel QUADAS-2 registra julgamentos por domínio e justificativas após aplicação externa do roteiro. Não atribui julgamentos automaticamente. Consulte https://www.bristol.ac.uk/population-health-sciences/projects/quadas/history/quadas-2/ e verifique a versão definida no protocolo.
 Use Salvar estudo para conservar decisões no arquivo .metalis. O programa distribuído não contém dados reais do projeto.
+
+4.019 • Assistente IA
+Abra index.html e carregue o arquivo .metalis. No cabeçalho, escolha Assistente IA. Para revisar as matrizes, use 05 → 5.8 → IA · Revisar acurácia.
+O pedido traz o resumo dos modelos e as matrizes selecionadas, incluindo notas de origem e de risco de viés. Não inclui o texto integral dos PDFs. Confira os dados antes de compartilhar. A leitura por página continua disponível na aba 11.
+ChatGPT • copie o pedido, cole na conversa e traga a resposta para revisão. Guarde a nota e salve o estudo. O arquivo salvo inclui o pedido e a resposta. Mantenha estudos privados fora do site.
+Ollama opcional • com Python 3, Ollama ativo e modelo local instalado, abra Iniciar_IA.bat no Windows ou execute python3 IA_local.py na pasta extraída. Use a janela aberta em http://127.0.0.1:8741 e selecione Consultar modelo via Ollama → Listar modelos. Confira se o modelo escolhido roda localmente. Encerre com Ctrl+C. Isso não é necessário para o ChatGPT manual.
+Para hospedagem estática basta index.html. O iniciador e o script Python são opcionais e destinados ao computador local.

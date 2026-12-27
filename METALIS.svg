@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="200" viewBox="0 0 800 200"><svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" x="20" y="20" viewBox="0 0 100 100" fill="none">
+<defs><linearGradient id="sea" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#24bbe6"/><stop offset=".55" stop-color="#49dfd1"/><stop offset="1" stop-color="#bafad0"/></linearGradient></defs>
+<rect width="100" height="100" rx="26" fill="#092b48"/>
+<path d="M14 70 26 28 50 55 74 28 86 70" stroke="url(#sea)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="26" cy="28" r="8" fill="#a3f9df"/><circle cx="74" cy="28" r="8" fill="#a3f9df"/>
+<path d="M28 75H72" stroke="#5adee6" stroke-width="3" stroke-linecap="round"/>
+<path d="M50 65 66 75 50 85 34 75Z" fill="white"/>
+</svg>
+<text font-family="Arial,sans-serif" fill="#092b48" font-size="111" font-weight="800" x="207" y="139" letter-spacing="6">METALIS</text></svg>
