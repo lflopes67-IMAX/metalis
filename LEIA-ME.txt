@@ -1,4 +1,4 @@
-METALIS 4.017.2027 | GPCET
+METALIS 4.018.2027 | GPCET
 Extraia o ZIP e abra index.html no Chrome ou Edge. Use Abrir para selecionar o estudo .metalis. Guarde o original. Salvar estudo baixa uma cópia local. Nunca publique estudos privados junto ao programa.
 
 05 • Meta-análise
@@ -22,3 +22,9 @@ Síntese exploratória com pelo menos quatro amostras por grupo, limite operacio
 Referências para consulta
 Reitsma et al. 2005. https://doi.org/10.1016/j.jclinepi.2005.02.022
 Harbord et al. 2007. https://doi.org/10.1093/biostatistics/kxl004
+
+4.018 • Comparação e viabilidade
+Abra 05 → 5.8 e clique em Ver resultados e viabilidade. Os gráficos conjuntos são descritivos. Cada ponto representa uma matriz. Escolha instrumento ou informante para filtrar os dois gráficos e seus SVG em português ou inglês. Os campos livres conservam o idioma original. Excel exporta a seleção completa e os rascunhos na aba de extração.
+Para uma análise supervisionada, atribua nomes aos grupos nas matrizes, ative a opção na seção de síntese e documente a justificativa antes de confirmar. Os instrumentos continuam separados. Os cortes, informantes e referências podem diferir. Verifique essas diferenças antes de combinar. A repetição de códigos de amostra bloqueia a síntese dentro do grupo. Códigos diferentes não provam independência. Nas análises alternativas, não some duas vezes as mesmas crianças.
+O painel QUADAS-2 registra julgamentos por domínio e justificativas após aplicação externa do roteiro. Não atribui julgamentos automaticamente. Consulte https://www.bristol.ac.uk/population-health-sciences/projects/quadas/history/quadas-2/ e verifique a versão definida no protocolo.
+Use Salvar estudo para conservar decisões no arquivo .metalis. O programa distribuído não contém dados reais do projeto.
