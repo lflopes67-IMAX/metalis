@@ -1,4 +1,4 @@
-METALIS 4.022.2027 | GPCET
+METALIS 4.023.2027 | GPCET
 Extraia o ZIP e abra index.html no Chrome ou Edge. Use Abrir para selecionar o estudo .metalis. Guarde o original. Salvar estudo baixa uma cópia local. Nunca publique estudos privados junto ao programa.
 
 05 • Meta-análise
@@ -44,3 +44,10 @@ O assistente abre a nota após guardá-la e evita guardar novamente uma resposta
 4.022 • Aba 12 → Pré-triagem automática
 Para continuar um estudo mais recente, abra-o primeiro. Em Pré-triagem automática escolha Importar somente sugestões e selecione o arquivo .metalis preparado com as sugestões. O cruzamento exige ID, título, resumo e DOI correspondentes. Decisões, notas e sugestões existentes são protegidas. Salve uma nova cópia.
 Para outro projeto, defina os termos nas regras locais. O gerador local classifica por termos e não consulta um modelo de IA. As sugestões preparadas no estudo TEA foram feitas com assistência do ChatGPT para a pergunta específica e precisam de validação. Confira as duplicatas, os registros sem resumo e os critérios do protocolo. A pré-triagem não decide elegibilidade nem preenche o PRISMA. As decisões confirmadas ficam na aba 12. Filtrar antes de marcar. Marcar visíveis deixa de fora as exclusões. Exclusões exigem seleção individual. Baixe a planilha e salve seu estudo após a revisão.
+
+4.023 • Aba 17 — Condução da revisão
+1. O METALIS SEARCH é a origem das publicações candidatas. Importe o ZIP original no METALIS uma vez. Para retomar use Abrir e o último .metalis. Nunca publique estudos privados, planilhas ou relatórios junto com o programa.
+2. Processar pesquisa usa as sugestões existentes e regras locais, sem chamada paga de IA. Se necessário, configure tema, população e teste na aba 12. Confira a adequação dos termos à sua revisão. As pistas de extração não comprovam elegibilidade. A planilha Todos do SEARCH permite incorporar candidatos marcados Conferir sem uma nova busca. Revise os critérios e as fontes parciais. A incorporação não remove duplicatas nem decide inclusão.
+3. Registre a última busca, os critérios de elegibilidade e o encerramento previsto no protocolo. Encerrar coleta guarda uma versão da lista. Alterações na lista exigem reabertura para nova versão. A triagem e o acesso a textos podem continuar. Salve o estudo em disco após cada sessão.
+4. Use a aba 12 para triagem em lote. Na aba 17 abra cada pendência, registre a decisão e clique em Registrar e continuar antes de mudar o filtro. Use um identificador comum para diferentes relatórios do mesmo estudo. Registre tentativas para textos não recuperados. O painel conta como procurados os registros de busca com PDF, tentativa ou desfecho registrado. Sincronizar PRISMA substitui as contagens manuais após confirmação e conserva os valores anteriores no estudo. Revise o fluxo na aba 14.
+5. Exporte o pacote parcial sempre que precisar. A finalização pressupõe coleta encerrada, auditoria do SEARCH conciliada, triagem resolvida, texto completo com desfecho e PRISMA sincronizado. Não exige meta-análise nem um número mínimo de resultados positivos. A equipe decide a viabilidade e confere as análises específicas nas abas 05 e 08. Sem auditoria compatível use o fluxo manual e o pacote parcial. O relatório não é uma certificação de conformidade com PRISMA.
