@@ -1,4 +1,4 @@
-METALIS 4.029.2027 | GPCET
+METALIS 4.030.2027 | GPCET
 Extraia o ZIP e abra index.html no Chrome ou Edge. Use Abrir para selecionar o estudo .metalis. Guarde o original. Salvar estudo baixa uma cópia local. Nunca publique estudos privados junto ao programa.
 
 05 • Meta-análise
@@ -45,7 +45,7 @@ O assistente abre a nota após guardá-la e evita guardar novamente uma resposta
 Para continuar um estudo mais recente, abra-o primeiro. Em Pré-triagem automática escolha Importar somente sugestões e selecione o arquivo .metalis preparado com as sugestões. O cruzamento exige ID, título, resumo e DOI correspondentes. Decisões, notas e sugestões existentes são protegidas. Salve uma nova cópia.
 Para outro projeto, defina os termos nas regras locais. O gerador local classifica por termos e não consulta um modelo de IA. As sugestões preparadas no estudo TEA foram feitas com assistência do ChatGPT para a pergunta específica e precisam de validação. Confira as duplicatas, os registros sem resumo e os critérios do protocolo. A pré-triagem não decide elegibilidade nem preenche o PRISMA. As decisões confirmadas ficam na aba 12. Filtrar antes de marcar. Marcar visíveis deixa de fora as exclusões. Exclusões exigem seleção individual. Baixe a planilha e salve seu estudo após a revisão.
 
-4.029 • Aba 16 — Condução da revisão
+4.030 • Aba 16 — Condução da revisão
 1. O METALIS SEARCH é a origem das publicações candidatas. Importe o ZIP original no METALIS uma vez. Para retomar use Abrir e o último .metalis. Nunca publique estudos privados, planilhas ou relatórios junto com o programa.
 2. Processar pesquisa usa as sugestões existentes e regras locais, sem chamada paga de IA. Se necessário, configure tema, população e teste na aba 12. Confira a adequação dos termos à sua revisão. As pistas de extração não comprovam elegibilidade. A planilha Todos do SEARCH permite incorporar candidatos marcados Conferir sem uma nova busca. Revise os critérios e as fontes parciais. A incorporação não remove duplicatas nem decide inclusão.
 3. Registre a última busca, os critérios de elegibilidade e o encerramento previsto no protocolo. Encerrar coleta guarda uma versão da lista. Alterações na lista exigem reabertura para nova versão. A triagem e o acesso a textos podem continuar. Salve o estudo em disco após cada sessão.
@@ -55,3 +55,6 @@ Aba 16 → Revisar exclusões em lote. Confira as propostas, marque as pendentes
 Aba 16 → Reavaliar em lote. Confira as justificativas e confirme cada grupo separadamente. Salve o estudo após as decisões.
 Aba 16 · Elegibilidade automática. Para protocolos de rastreamento de TEA na infância, as propostas de inclusão exigem pistas no texto e matriz conferida. Revisões identificadas no título e texto podem ser propostas para exclusão se o protocolo as excluir. A ausência de matriz não exclui. Confira o lote antes de confirmar.
 Aba 14 • Português ou English para o diagrama SEARCH. O modo automático lê as decisões individuais e mantém as contagens anteriores em backup429. Se houver divergência manual, confira antes de ativar. A figura provisória pode terminar na recuperação. Relatórios e estudos são unidades distintas. A auditoria CSV informa cobertura declarada, sem novas consultas.
+
+Aba 5.8 • Meta-análise exploratória da DOR
+Use Criar cenário para definir as matrizes e Salvar estudo com modelos para guardar uma cópia. O efeito comum usa o inverso da variância do log da DOR. O método de Mantel-Haenszel serve para análise de sensibilidade. Cenários com as mesmas amostras devem ser interpretados separadamente.
